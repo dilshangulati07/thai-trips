@@ -3,6 +3,7 @@
  "cafes": {
   "bangkok": {
    "zone": "",
+   "n": 514,
    "picks": [
     [
      "Passport Bookshop",
@@ -64,6 +65,7 @@
   },
   "nonthaburi": {
    "zone": "lat-phrao-north",
+   "n": 434,
    "picks": [
     [
      "Norman's Collective",
@@ -125,6 +127,7 @@
   },
   "pathum-thani": {
    "zone": "lat-phrao-north",
+   "n": 437,
    "picks": [
     [
      "Misstar Café",
@@ -186,6 +189,7 @@
   },
   "samut-prakan": {
    "zone": "on-nut-bang-na",
+   "n": 426,
    "picks": [
     [
      "Kepler BKK",
@@ -247,6 +251,7 @@
   },
   "samut-sakhon": {
    "zone": "thonburi-bang-kachao",
+   "n": 373,
    "picks": [
     [
      "Natura Café",
@@ -308,6 +313,7 @@
   },
   "nakhon-pathom": {
    "zone": "thonburi-bang-kachao",
+   "n": 36,
    "picks": [
     [
      "Little Hideout",
@@ -369,6 +375,7 @@
   },
   "samut-songkhram": {
    "zone": "samut-songkhram",
+   "n": 15,
    "picks": [
     [
      "Hidden Tree Garden",
@@ -430,6 +437,7 @@
   },
   "ayutthaya": {
    "zone": "ayutthaya",
+   "n": 29,
    "picks": [
     [
      "Busaba Cafe & Bake Lab",
@@ -491,6 +499,7 @@
   },
   "ang-thong": {
    "zone": "ayutthaya",
+   "n": 19,
    "picks": [
     [
      "Busaba Cafe & Bake Lab",
@@ -552,6 +561,7 @@
   },
   "lopburi": {
    "zone": "lop-buri",
+   "n": 7,
    "picks": [
     [
      "Bitter Sweet Dessert Cafe",
@@ -606,6 +616,7 @@
   },
   "sing-buri": {
    "zone": "lop-buri",
+   "n": 4,
    "picks": [
     [
      "Bitter Sweet Dessert Cafe",
@@ -639,6 +650,7 @@
   },
   "chai-nat": {
    "zone": "chai-nat",
+   "n": 4,
    "picks": [
     [
      "คันนา รีสอร์ต หางแขยง",
@@ -665,6 +677,7 @@
   },
   "saraburi": {
    "zone": "ayutthaya",
+   "n": 23,
    "picks": [
     [
      "Busaba Cafe & Bake Lab",
@@ -726,6 +739,7 @@
   },
   "nakhon-nayok": {
    "zone": "nakhon-nayok",
+   "n": 8,
    "picks": [
     [
      "Ramita Cottage",
@@ -787,6 +801,7 @@
   },
   "suphan-buri": {
    "zone": "suphan-buri",
+   "n": 4,
    "picks": [
     [
      "Bad Monday",
@@ -820,6 +835,7 @@
   },
   "uthai-thani": {
    "zone": "chai-nat",
+   "n": 6,
    "picks": [
     [
      "คันนา รีสอร์ต หางแขยง",
@@ -860,6 +876,7 @@
   },
   "nakhon-sawan": {
    "zone": "nakhon-sawan",
+   "n": 5,
    "picks": [
     [
      "Tissue Papers Cafe",
@@ -893,6 +910,7 @@
   },
   "kamphaeng-phet": {
    "zone": "kamphaeng-phet",
+   "n": 5,
    "picks": [
     [
      "Medee",
@@ -933,6 +951,7 @@
   },
   "phichit": {
    "zone": "phitsanulok",
+   "n": 19,
    "picks": [
     [
      "Godmorgen Café",
@@ -994,6 +1013,7 @@
   },
   "phitsanulok": {
    "zone": "phitsanulok",
+   "n": 20,
    "picks": [
     [
      "HON",
@@ -1055,6 +1075,7 @@
   },
   "phetchabun": {
    "zone": "phetchabun",
+   "n": 4,
    "picks": [
     [
      "Cup Craft",
@@ -1088,6 +1109,7 @@
   },
   "sukhothai": {
    "zone": "sukhothai",
+   "n": 6,
    "picks": [
     [
      "Ordina",
@@ -1135,6 +1157,7 @@
   },
   "tak": {
    "zone": "tak",
+   "n": 2,
    "picks": [
     [
      "80คาเฟ่บ้านสวนคุณยาย",
@@ -1154,6 +1177,7 @@
   },
   "uttaradit": {
    "zone": "uttaradit",
+   "n": 2,
    "picks": [
     [
      "ADDICT.coff",
@@ -1173,6 +1197,7 @@
   },
   "phrae": {
    "zone": "phrae",
+   "n": 4,
    "picks": [
     [
      "Am Tea สาขาเมืองเก่าแพร่",
@@ -1206,6 +1231,7 @@
   },
   "nan": {
    "zone": "nan",
+   "n": 3,
    "picks": [
     [
      "Sober coffee house",
@@ -1232,6 +1258,7 @@
   },
   "lampang": {
    "zone": "lampang",
+   "n": 10,
    "picks": [
     [
      "Yasumi cafe",
@@ -1293,6 +1320,7 @@
   },
   "lamphun": {
    "zone": "chiang-mai",
+   "n": 180,
    "picks": [
     [
      "Baan Kang Wat",
@@ -1354,6 +1382,7 @@
   },
   "chiang-mai": {
    "zone": "chiang-mai",
+   "n": 185,
    "picks": [
     [
      "Ponganes Coffee Roasters",
@@ -1415,6 +1444,7 @@
   },
   "chiang-rai": {
    "zone": "chiang-rai",
+   "n": 38,
    "picks": [
     [
      "Kunda Vegetarian Café",
@@ -1476,6 +1506,7 @@
   },
   "phayao": {
    "zone": "phayao",
+   "n": 6,
    "picks": [
     [
      "CupCake Phayao : Cake && Coffee && Breakfast",
@@ -1523,6 +1554,7 @@
   },
   "mae-hong-son": {
    "zone": "mae-hong-son",
+   "n": 2,
    "picks": [
     [
      "LorhLere",
@@ -1542,6 +1574,7 @@
   },
   "nakhon-ratchasima": {
    "zone": "nakhon-ratchasima",
+   "n": 20,
    "picks": [
     [
      "Kora Coffee",
@@ -1603,6 +1636,7 @@
   },
   "chaiyaphum": {
    "zone": "chaiyaphum",
+   "n": 1,
    "picks": [
     [
      "The Rosetta สาขาราชพฤกษ์",
@@ -1615,6 +1649,7 @@
   },
   "buriram": {
    "zone": "buri-ram",
+   "n": 1,
    "picks": [
     [
      "บ้านสวนชิณท์ณภัทรหลวงแพ่งอนุสรณ์",
@@ -1627,6 +1662,7 @@
   },
   "surin": {
    "zone": "surin",
+   "n": 1,
    "picks": [
     [
      "Hop Chafe' สาขาโรงเรียนจอมพระประชาสรรค์",
@@ -1639,6 +1675,7 @@
   },
   "sisaket": {
    "zone": "si-sa-ket",
+   "n": 1,
    "picks": [
     [
      "Matcha Grove Tea & Coffee Studio",
@@ -1651,6 +1688,7 @@
   },
   "ubon-ratchathani": {
    "zone": "ubon-ratchathani",
+   "n": 3,
    "picks": [
     [
      "ฺิBunny Sleep By Ma-nee เบเกอรี่โฮมเมด",
@@ -1677,6 +1715,7 @@
   },
   "yasothon": {
    "zone": "roi-et",
+   "n": 1,
    "picks": [
     [
      "ร้านกาแฟคุณนก",
@@ -1689,6 +1728,7 @@
   },
   "amnat-charoen": {
    "zone": "amnat-charoen",
+   "n": 1,
    "picks": [
     [
      "Timing cafe",
@@ -1701,6 +1741,7 @@
   },
   "roi-et": {
    "zone": "roi-et",
+   "n": 8,
    "picks": [
     [
      "B.te cafe",
@@ -1762,6 +1803,7 @@
   },
   "maha-sarakham": {
    "zone": "maha-sarakham",
+   "n": 7,
    "picks": [
     [
      "Zhu Cha",
@@ -1816,6 +1858,7 @@
   },
   "kalasin": {
    "zone": "kalasin",
+   "n": 6,
    "picks": [
     [
      "Rimtang Coffee",
@@ -1863,6 +1906,7 @@
   },
   "khon-kaen": {
    "zone": "khon-kaen",
+   "n": 9,
    "picks": [
     [
      "11AM Cafe and Space",
@@ -1924,6 +1968,7 @@
   },
   "udon-thani": {
    "zone": "udon-thani",
+   "n": 10,
    "picks": [
     [
      "Option Coffee Bar",
@@ -1985,6 +2030,7 @@
   },
   "nong-khai": {
    "zone": "nong-khai",
+   "n": 5,
    "picks": [
     [
      "True Blue Coffee Brewers",
@@ -2025,6 +2071,7 @@
   },
   "nong-bua-lamphu": {
    "zone": "nong-bua-lam-phu",
+   "n": 4,
    "picks": [
     [
      "ฟาร์มลับ",
@@ -2058,6 +2105,7 @@
   },
   "loei": {
    "zone": "loei",
+   "n": 2,
    "picks": [
     [
      "20-29 Coffee & Bistro",
@@ -2077,6 +2125,7 @@
   },
   "bueng-kan": {
    "zone": "bueng-kan",
+   "n": 2,
    "picks": [
     [
      "คำ-อินทร์คอฟฟี่ Comein Coffee",
@@ -2096,6 +2145,7 @@
   },
   "nakhon-phanom": {
    "zone": "nakhon-phanom",
+   "n": 6,
    "picks": [
     [
      "mamint cafe",
@@ -2143,6 +2193,7 @@
   },
   "mukdahan": {
    "zone": "mukdahan",
+   "n": 1,
    "picks": [
     [
      "สวนคุณปู่คาเฟ่ มุกดาหาร",
@@ -2155,6 +2206,7 @@
   },
   "chachoengsao": {
    "zone": "chachoengsao",
+   "n": 32,
    "picks": [
     [
      "Mood&Tone Roastery",
@@ -2216,6 +2268,7 @@
   },
   "prachinburi": {
    "zone": "nakhon-nayok",
+   "n": 1,
    "picks": [
     [
      "Ramita Cottage",
@@ -2228,6 +2281,7 @@
   },
   "chonburi": {
    "zone": "chon-buri",
+   "n": 33,
    "picks": [
     [
      "Toffee Cake Chonburi",
@@ -2289,6 +2343,7 @@
   },
   "rayong": {
    "zone": "rayong",
+   "n": 26,
    "picks": [
     [
      "Beanie's Cafe Rayong",
@@ -2350,6 +2405,7 @@
   },
   "chanthaburi": {
    "zone": "chanthaburi",
+   "n": 18,
    "picks": [
     [
      "ASCII",
@@ -2411,6 +2467,7 @@
   },
   "trat": {
    "zone": "trat",
+   "n": 6,
    "picks": [
     [
      "Trat's Season",
@@ -2458,6 +2515,7 @@
   },
   "kanchanaburi": {
    "zone": "kanchanaburi",
+   "n": 2,
    "picks": [
     [
      "The Village Farm To Cafe",
@@ -2477,6 +2535,7 @@
   },
   "ratchaburi": {
    "zone": "ratchaburi",
+   "n": 11,
    "picks": [
     [
      "cups 'n cake ratchaburi",
@@ -2538,6 +2597,7 @@
   },
   "phetchaburi": {
    "zone": "phetchaburi",
+   "n": 10,
    "picks": [
     [
      "Household",
@@ -2599,6 +2659,7 @@
   },
   "prachuap-khiri-khan": {
    "zone": "prachuap-khiri-khan",
+   "n": 1,
    "picks": [
     [
      "Subject",
@@ -2611,6 +2672,7 @@
   },
   "chumphon": {
    "zone": "chumphon",
+   "n": 3,
    "picks": [
     [
      "Old Time Café",
@@ -2637,6 +2699,7 @@
   },
   "ranong": {
    "zone": "ranong",
+   "n": 4,
    "picks": [
     [
      "AGUST Slow Brew",
@@ -2670,6 +2733,7 @@
   },
   "surat-thani": {
    "zone": "surat-thani",
+   "n": 4,
    "picks": [
     [
      "Toadaeng nomsod",
@@ -2703,6 +2767,7 @@
   },
   "phang-nga": {
    "zone": "krabi",
+   "n": 17,
    "picks": [
     [
      "Chongkho",
@@ -2764,6 +2829,7 @@
   },
   "phuket": {
    "zone": "phuket",
+   "n": 109,
    "picks": [
     [
      "Graph Coffee Co.",
@@ -2825,6 +2891,7 @@
   },
   "krabi": {
    "zone": "krabi",
+   "n": 18,
    "picks": [
     [
      "Café 8.98 Ao Nang",
@@ -2886,6 +2953,7 @@
   },
   "nakhon-si-thammarat": {
    "zone": "nakhon-si-thammarat",
+   "n": 3,
    "picks": [
     [
      "Chababan Garden Cafe",
@@ -2912,6 +2980,7 @@
   },
   "trang": {
    "zone": "trang",
+   "n": 3,
    "picks": [
     [
      "Bonbons cafe",
@@ -2938,6 +3007,7 @@
   },
   "phatthalung": {
    "zone": "phatthalung",
+   "n": 3,
    "picks": [
     [
      "T-za ชาปากยูนสาขาไสยวน",
@@ -2964,6 +3034,7 @@
   },
   "satun": {
    "zone": "satun",
+   "n": 1,
    "picks": [
     [
      "RNK Coffee",
@@ -2976,6 +3047,7 @@
   },
   "songkhla": {
    "zone": "hat-yai",
+   "n": 10,
    "picks": [
     [
      "Foresto Cafe'",
@@ -3037,6 +3109,7 @@
   },
   "pattani": {
    "zone": "pattani",
+   "n": 15,
    "picks": [
     [
      "Sapakafe 36 Pattani",
@@ -3098,6 +3171,7 @@
   },
   "yala": {
    "zone": "yala",
+   "n": 19,
    "picks": [
     [
      "Tujohbelas",
@@ -3159,6 +3233,7 @@
   },
   "narathiwat": {
    "zone": "narathiwat",
+   "n": 7,
    "picks": [
     [
      "Rhythm Factory",
