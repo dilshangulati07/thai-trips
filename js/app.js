@@ -289,6 +289,9 @@ function readHash() {
   const q = new URLSearchParams(location.hash.slice(1));
   const a = q.get('from'); const b = q.get('to');
   if (a && b && byId.has(a) && byId.has(b)) { picked.from = a; picked.to = b; showPicked(); render(); return true; }
+  // Only a start (links from Metro Buddy): fill it in and ask where to
+  if (a && byId.has(a)) { picked.from = a; picked.to = b && byId.has(b) ? b : null; showPicked(); return true; }
+  if (b && byId.has(b)) { picked.to = b; picked.from = picked.from || 'bangkok'; showPicked(); return true; }
   return false;
 }
 
