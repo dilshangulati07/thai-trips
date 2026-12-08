@@ -7,7 +7,7 @@ Every way between any two of Thailand's 77 provinces, on one page:
 - **Every bus class**: 2nd class, 1st class, VIP 32 / Gold and VIP 24 / First class for any pair, with prices and times worked out from the road distance.
 - **Minivans, shared shuttles and private cars**: what each costs and how long it takes, door to door.
 - **Bus + boat** joint tickets to Koh Samui, Koh Phangan and Koh Tao.
-- **Cafés at your destination** from [Kafé Thailand](https://kafe-bangkok.pages.dev), and links to [Metro Buddy](https://metro-buddy.pages.dev) for getting to Bangkok's stations and bus terminals.
+- **Cafés at your destination** from [Kafé Thailand](https://kafe-thailand.pages.dev), and links to [Metro Buddy](https://metro-buddy.pages.dev) for getting to Bangkok's stations and bus terminals.
 
 Live: https://thai-trips.pages.dev · English and Thai.
 

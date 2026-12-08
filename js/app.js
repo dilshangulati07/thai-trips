@@ -6,7 +6,7 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 const METRO = 'https://metro-buddy.pages.dev';
-const KAFE = 'https://kafe-bangkok.pages.dev';
+const KAFE = 'https://kafe-thailand.pages.dev';
 // Where to go on Metro Buddy to reach each Bangkok terminal or station
 const METRO_TO = {
   mochit: `${METRO}/#to=pt:13.81240,100.54800,Mo%20Chit%202%20Bus%20Terminal`,
