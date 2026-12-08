@@ -1,5 +1,6 @@
 // app.js - Thai Trips: place search, results and the ads for our other sites.
 import { plan, fmtTime, fmtDur, nextDay } from './plan.js';
+import { PHOTOS } from './photos.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -62,8 +63,8 @@ const cvar = (m) => `style="--c:${COLOR[m]}"`;
 const STR = {
   en: {
     langSwitch: 'ไทย', searchLabel: 'Plan a trip', swap: 'Swap from and to',
-    title: 'Where to next?', lead: 'Every train, bus, van, shuttle and boat across Thailand, with times and prices.',
-    from: 'From', to: 'To', fromPh: 'City, beach or island', toPh: 'Try Chiang Mai, Hua Hin, Koh Samui', go: 'Search trips',
+    kicker: '77 provinces · trains, buses, vans, boats', title: 'Every way across Thailand.', lead: 'Real timetables and prices for the night train to Chiang Mai, the 7 a.m. van to Hua Hin and the boat to Koh Samui.', photos: 'Photos from Wikimedia Commons; each one links to its author and licence.', photoBy: (place, a, l) => `${place} · photo ${a}, ${l}`,
+    from: 'From', to: 'To', fromPh: 'City, beach or island', toPh: 'Chiang Mai, Hua Hin, Koh Samui…', go: 'Search trips',
     popular: 'Popular right now', noMatch: 'No place found. Try a city, beach or island.', pickBoth: 'Choose where you start and where you\'re going.', same: 'Pick two different places.',
     head: (road) => `about ${road} km by road`,
     best: { fast: 'Fastest', cheap: 'Cheapest', comfy: 'Most comfortable' },
@@ -102,11 +103,11 @@ const STR = {
     kfCta: 'Find a café', kfCtaNear: 'Cafés near you',
     footNote: 'Train times from the State Railway of Thailand timetable. Named buses, vans and boats show the operator\'s published times and prices; prices marked "about" are worked out from the road distance. Check before you travel.',
     family: 'More from us', mbShort: 'Bangkok BTS, MRT and ARL routes', kfShort: 'Cafés for every mood, all over Thailand',
-    ideaNote: { 'bangkok|chiang-mai': 'Night train or VIP bus', 'bangkok|chonburi': 'Buses every hour', 'bangkok|prachuap-khiri-khan': 'Van, bus or train', 'bangkok|surat-thani': 'Bus + boat to Koh Samui', 'bangkok|phuket': 'Overnight VIP bus', 'bangkok|krabi': 'Bus or train + bus', 'bangkok|kanchanaburi': 'Train over the River Kwai', 'chiang-mai|chiang-rai': 'GreenBus all day', 'chonburi|prachuap-khiri-khan': 'Pattaya to Hua Hin', 'bangkok|nakhon-ratchasima': 'Khao Yai and Korat', 'bangkok|songkhla': 'Night train to Hat Yai', 'bangkok|mae-hong-son': 'Pai via Chiang Mai' },
+    ideaNote: { 'bangkok|chiang-mai': 'Night train or VIP bus', 'bangkok|chonburi': 'Buses every hour', 'bangkok|prachuap-khiri-khan': 'Van, bus or train', 'bangkok|surat-thani': 'Bus + boat to Koh Samui', 'bangkok|phuket': 'Overnight VIP bus', 'bangkok|krabi': 'Bus or train + bus', 'bangkok|kanchanaburi': 'Train over the River Kwai', 'chiang-mai|chiang-rai': 'GreenBus all day', 'bangkok|ayutthaya': '1-2 hours by train or van', 'bangkok|nakhon-ratchasima': 'Khao Yai and Korat', 'bangkok|songkhla': 'Night train to Hat Yai', 'bangkok|mae-hong-son': 'Pai via Chiang Mai' },
   },
   th: {
     langSwitch: 'EN', searchLabel: 'วางแผนการเดินทาง', swap: 'สลับต้นทางและปลายทาง',
-    title: 'ไปไหนดี?', lead: 'รถไฟ รถทัวร์ รถตู้ รถรับส่ง และเรือ ทั่วไทย พร้อมเวลาและราคา',
+    kicker: '77 จังหวัด · รถไฟ รถทัวร์ รถตู้ เรือ', title: 'ทุกวิธีเดินทางทั่วไทย', lead: 'ตารางเวลาและราคาจริง ตั้งแต่รถไฟนอนไปเชียงใหม่ รถตู้เช้าไปหัวหิน ถึงเรือไปเกาะสมุย', photos: 'ภาพจาก Wikimedia Commons แต่ละภาพลิงก์ไปยังผู้ถ่ายและสัญญาอนุญาต', photoBy: (place, a, l) => `${place} · ภาพโดย ${a}, ${l}`,
     from: 'ต้นทาง', to: 'ปลายทาง', fromPh: 'เมือง ชายหาด หรือเกาะ', toPh: 'เช่น เชียงใหม่ หัวหิน เกาะสมุย', go: 'ค้นหาการเดินทาง',
     popular: 'เส้นทางยอดนิยม', noMatch: 'ไม่พบสถานที่ ลองพิมพ์ชื่อเมือง ชายหาด หรือเกาะ', pickBoth: 'เลือกต้นทางและปลายทาง', same: 'เลือก 2 ที่ที่ต่างกัน',
     head: (road) => `ทางถนนประมาณ ${road} กม.`,
@@ -146,10 +147,10 @@ const STR = {
     kfCta: 'หาคาเฟ่', kfCtaNear: 'คาเฟ่ใกล้คุณ',
     footNote: 'เวลารถไฟจากตารางเดินรถของการรถไฟแห่งประเทศไทย รถทัวร์ รถตู้ และเรือที่ระบุชื่อ แสดงเวลาและราคาตามที่บริษัทประกาศ ราคาที่ระบุ "ประมาณ" คำนวณจากระยะทาง โปรดตรวจสอบก่อนเดินทาง',
     family: 'เว็บอื่นของเรา', mbShort: 'เส้นทาง BTS MRT ARL ในกรุงเทพฯ', kfShort: 'คาเฟ่สำหรับทุกอารมณ์ ทั่วไทย',
-    ideaNote: { 'bangkok|chiang-mai': 'รถไฟนอนหรือรถ VIP', 'bangkok|chonburi': 'รถทุกชั่วโมง', 'bangkok|prachuap-khiri-khan': 'รถตู้ รถทัวร์ หรือรถไฟ', 'bangkok|surat-thani': 'รถ + เรือไปเกาะสมุย', 'bangkok|phuket': 'รถ VIP ข้ามคืน', 'bangkok|krabi': 'รถทัวร์ หรือรถไฟ + รถ', 'bangkok|kanchanaburi': 'รถไฟข้ามแม่น้ำแคว', 'chiang-mai|chiang-rai': 'กรีนบัสทั้งวัน', 'chonburi|prachuap-khiri-khan': 'พัทยาไปหัวหิน', 'bangkok|nakhon-ratchasima': 'เขาใหญ่และโคราช', 'bangkok|songkhla': 'รถไฟนอนไปหาดใหญ่', 'bangkok|mae-hong-son': 'ไปปายผ่านเชียงใหม่' },
+    ideaNote: { 'bangkok|chiang-mai': 'รถไฟนอนหรือรถ VIP', 'bangkok|chonburi': 'รถทุกชั่วโมง', 'bangkok|prachuap-khiri-khan': 'รถตู้ รถทัวร์ หรือรถไฟ', 'bangkok|surat-thani': 'รถ + เรือไปเกาะสมุย', 'bangkok|phuket': 'รถ VIP ข้ามคืน', 'bangkok|krabi': 'รถทัวร์ หรือรถไฟ + รถ', 'bangkok|kanchanaburi': 'รถไฟข้ามแม่น้ำแคว', 'chiang-mai|chiang-rai': 'กรีนบัสทั้งวัน', 'bangkok|ayutthaya': 'รถไฟหรือรถตู้ 1-2 ชั่วโมง', 'bangkok|nakhon-ratchasima': 'เขาใหญ่และโคราช', 'bangkok|songkhla': 'รถไฟนอนไปหาดใหญ่', 'bangkok|mae-hong-son': 'ไปปายผ่านเชียงใหม่' },
   },
 };
-const IDEAS = [['bangkok', 'chiang-mai', 'train'], ['bangkok', 'surat-thani', 'boat'], ['bangkok', 'chonburi', 'bus'], ['bangkok', 'prachuap-khiri-khan', 'minivan'], ['bangkok', 'phuket', 'bus'], ['bangkok', 'kanchanaburi', 'train'], ['chiang-mai', 'chiang-rai', 'bus'], ['chonburi', 'prachuap-khiri-khan', 'shuttle'], ['bangkok', 'krabi', 'bus'], ['bangkok', 'nakhon-ratchasima', 'private'], ['bangkok', 'songkhla', 'train'], ['bangkok', 'mae-hong-son', 'minivan']];
+const IDEAS = [['bangkok', 'chiang-mai', 'train'], ['bangkok', 'surat-thani', 'boat'], ['bangkok', 'chonburi', 'bus'], ['bangkok', 'prachuap-khiri-khan', 'minivan'], ['bangkok', 'phuket', 'bus'], ['bangkok', 'kanchanaburi', 'train'], ['chiang-mai', 'chiang-rai', 'bus'], ['bangkok', 'ayutthaya', 'train'], ['bangkok', 'krabi', 'bus'], ['bangkok', 'nakhon-ratchasima', 'private'], ['bangkok', 'songkhla', 'train'], ['bangkok', 'mae-hong-son', 'minivan']];
 
 let lang = 'en';
 let data = null;
@@ -187,7 +188,15 @@ function applyLang() {
   $$('[data-i18n-aria]').forEach((n) => n.setAttribute('aria-label', t(n.dataset.i18nAria)));
   $('#lang-toggle').textContent = t('langSwitch');
   $('#lang-toggle').lang = lang === 'en' ? 'th' : 'en';
-  $('#popular').innerHTML = IDEAS.map(([a, b, m]) => `<li><button class="idea" type="button" data-pair="${a}|${b}" ${cvar(m)}><b>${esc(short(byId.get(a)))} → ${esc(short(byId.get(b)))}</b><span>${esc(t('ideaNote')[`${a}|${b}`] || '')}</span></button></li>`).join('');
+  $('#popular').innerHTML = IDEAS.map(([a, b, m]) => {
+    const ph = PHOTOS[b];
+    return `<li><button class="idea" type="button" data-pair="${a}|${b}" ${cvar(m)}>
+      <span class="idea__img">${ph ? `<img src="${esc(ph.src)}" alt="${esc(ph.place)}" loading="lazy" width="480" height="300">` : ''}<span class="idea__mode">${ICON[m]}${esc(t('mode')[m])}</span></span>
+      <span class="idea__text"><b>${esc(short(byId.get(a)))} → ${esc(short(byId.get(b)))}</b><span>${esc(t('ideaNote')[`${a}|${b}`] || '')}</span></span>
+    </button></li>`;
+  }).join('');
+  const hero = PHOTOS.hero;
+  $('.hero__credit').textContent = t('photoBy')(hero.place, hero.author, hero.license);
   const m = data.meta;
   $('#sources').innerHTML = [m.trainsSource, m.faresSource, m.busSource].filter(Boolean).map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.label)}</a></li>`).join('');
 }
@@ -358,12 +367,19 @@ function render() {
     .map(([k, l, n]) => `<li><button type="button" data-mode="${k}" aria-pressed="${mode === k}" ${k !== 'all' ? cvar(k) : ''}>${k !== 'all' ? ICON[k] : ''}${esc(l)} <span class="count">${n}</span></button></li>`).join('')}</ul>`;
 
   box.innerHTML = `
-    <div class="head"><h2>${esc(short(res.from))}<span class="arrow">→</span>${esc(short(res.to))}</h2><p>${esc(t('head')(road.km))}</p></div>
+    ${banner(res)}
     ${city ? `<p class="note">${esc(t('city'))}</p>` : ''}
     ${mode === 'all' ? bestRow(res, trains) : ''}
     ${tabs}
     ${sections.join('') || `<p class="note">${esc(t('none'))}</p>`}`;
   document.title = `${short(res.from)} → ${short(res.to)} · Thai Trips`;
+}
+
+function banner(res) {
+  const ph = PHOTOS[res.to.id];
+  const text = `<div class="banner__text"><h2>${esc(short(res.from))}<span class="arrow">→</span>${esc(short(res.to))}</h2><p>${esc(t('head')(res.road.km))}</p></div>`;
+  if (!ph) return `<div class="banner banner--plain">${text}</div>`;
+  return `<div class="banner"><img src="${esc(ph.src)}" alt="${esc(ph.place)}"><a class="banner__credit" href="${esc(ph.page)}" rel="noopener" target="_blank">${esc(t('photoBy')(ph.place, ph.author, ph.license))}</a>${text}</div>`;
 }
 
 const TERMINAL = {
@@ -427,7 +443,7 @@ function tile(m, name, desc, minutes, priceHtml, highlight = false, per = t('per
     <div class="tile__name">${ICON[m]}${esc(name)}</div>
     <p class="tile__desc">${esc(desc)}</p>
     <div class="tile__nums"><span>${esc(fmtDur(minutes))}</span><b>${priceHtml}</b></div>
-    <p class="tile__desc" style="text-align:right;margin-top:-4px">${esc(per)}</p>
+    <p class="tile__per">${esc(per)}</p>
   </div>`;
 }
 

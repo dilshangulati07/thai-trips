@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Thai Trips · every train, bus, van and shuttle across Thailand</title>
   <meta name="description" content="Search any two places in Thailand and see every way between them: trains, buses of every class, minivans, shuttles, private cars and island boats, with times and prices.">
-  <meta name="theme-color" content="#5B3A8C">
+  <meta name="theme-color" content="#14172B">
   <link rel="canonical" href="https://thai-trips.pages.dev/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Thai Trips">
@@ -15,66 +15,27 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,500;0,600;0,700;1,700;1,800&family=Anuphan:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="/css/site.css?v=3">
+  <link rel="stylesheet" href="/css/site.css?v=4">
   <link rel="preload" href="/data/trips.json" as="fetch" crossorigin>
 </head>
 <body>
   <a class="skip" href="#search">Skip to search</a>
 
   <header class="hero">
-    <!-- A sunset over hills and the sea, with a night train crossing a bridge -->
-    <svg class="hero__art" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#4E2F86"/>
-          <stop offset=".45" stop-color="#D9416A"/>
-          <stop offset=".8" stop-color="#F69A38"/>
-          <stop offset="1" stop-color="#FFD27A"/>
-        </linearGradient>
-        <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#F2A25A"/>
-          <stop offset="1" stop-color="#B95577"/>
-        </linearGradient>
-      </defs>
-      <rect width="1440" height="520" fill="url(#sky)"/>
-      <circle cx="1040" cy="330" r="110" fill="#FFE29A" opacity=".95"/>
-      <rect y="360" width="1440" height="160" fill="url(#sea)"/>
-      <g fill="#FFE29A" opacity=".55"><rect x="960" y="378" width="160" height="4" rx="2"/><rect x="990" y="396" width="100" height="4" rx="2"/><rect x="1010" y="414" width="60" height="3" rx="1.5"/></g>
-      <path d="M0 330 L120 250 L210 300 L330 200 L470 300 L560 260 L650 330 L650 520 L0 520Z" fill="#7A3E6E" opacity=".75"/>
-      <path d="M0 380 C120 320 220 340 320 300 C420 260 520 330 640 320 C720 312 780 350 860 360 L860 520 L0 520Z" fill="#2F4F3E"/>
-      <path d="M0 430 C160 400 300 420 460 400 C600 382 720 410 900 420 L900 520 L0 520Z" fill="#163C30"/>
-      <rect x="560" y="408" width="560" height="8" fill="#10352E"/>
-      <g fill="#10352E"><rect x="600" y="416" width="8" height="104"/><rect x="700" y="416" width="8" height="104"/><rect x="800" y="416" width="8" height="104"/><rect x="900" y="416" width="8" height="104"/><rect x="1000" y="416" width="8" height="104"/><rect x="1100" y="416" width="8" height="104"/></g>
-      <g class="hero__train">
-        <rect x="640" y="378" width="96" height="30" rx="8" fill="#10352E"/>
-        <rect x="740" y="378" width="96" height="30" rx="6" fill="#10352E"/>
-        <rect x="840" y="378" width="96" height="30" rx="6" fill="#10352E"/>
-        <g fill="#FFD27A"><rect x="652" y="386" width="14" height="9" rx="2"/><rect x="672" y="386" width="14" height="9" rx="2"/><rect x="692" y="386" width="14" height="9" rx="2"/><rect x="752" y="386" width="14" height="9" rx="2"/><rect x="772" y="386" width="14" height="9" rx="2"/><rect x="792" y="386" width="14" height="9" rx="2"/><rect x="812" y="386" width="14" height="9" rx="2"/><rect x="852" y="386" width="14" height="9" rx="2"/><rect x="872" y="386" width="14" height="9" rx="2"/><rect x="892" y="386" width="14" height="9" rx="2"/><rect x="912" y="386" width="14" height="9" rx="2"/></g>
-      </g>
-      <g fill="#10352E">
-        <path d="M1250 520 C1252 440 1262 380 1290 330 L1296 333 C1272 382 1264 440 1264 520Z"/>
-        <path d="M1292 332 C1250 300 1210 306 1180 326 C1220 314 1256 318 1292 332Z"/>
-        <path d="M1292 332 C1300 290 1330 268 1370 266 C1336 280 1312 300 1292 332Z"/>
-        <path d="M1292 332 C1330 310 1376 314 1410 340 C1372 326 1334 324 1292 332Z"/>
-        <path d="M1292 332 C1270 296 1240 280 1206 282 C1240 292 1266 308 1292 332Z"/>
-        <path d="M1360 520 C1362 470 1370 430 1388 400 L1394 403 C1378 432 1372 470 1372 520Z"/>
-        <path d="M1390 402 C1360 382 1330 386 1310 400 C1340 392 1364 394 1390 402Z"/>
-        <path d="M1390 402 C1400 376 1420 362 1446 362 C1424 372 1406 386 1390 402Z"/>
-      </g>
-    </svg>
-
+    <img class="hero__photo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/THAI_RAILWAYS_KRUPPS_LOCO_HAULED_TRAIN_BOUND_FOR_BANGKOK_AT_THE_WAMPO_VIADUCT_RIVER_KWAI_BRIDGE_THAILAND_JAN_2013_%288509318593%29.jpg/1920px-THAI_RAILWAYS_KRUPPS_LOCO_HAULED_TRAIN_BOUND_FOR_BANGKOK_AT_THE_WAMPO_VIADUCT_RIVER_KWAI_BRIDGE_THAILAND_JAN_2013_%288509318593%29.jpg" alt="A train to Bangkok crossing the wooden Wang Pho viaduct above the River Kwai" fetchpriority="high">
     <nav class="bar wrap" aria-label="Thai Trips">
       <a class="brand" href="/" aria-label="Thai Trips home">
-        <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="#10352E"/><path d="M7 23h22" stroke="#FFD27A" stroke-width="2.4" stroke-linecap="round"/><circle cx="11" cy="23" r="3.2" fill="#F6B42C"/><circle cx="25" cy="23" r="3.2" fill="#E2466A"/><path d="M11 23c0-9 14-9 14 0" fill="none" stroke="#FFF" stroke-width="2" stroke-dasharray="2.4 2.6"/></svg>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#F5A623"/><path d="M8 20.5h16M10 24l2-3.5M22 24l-2-3.5" stroke="#14172B" stroke-width="2.2" stroke-linecap="round"/><rect x="9" y="7" width="14" height="11" rx="3" fill="none" stroke="#14172B" stroke-width="2.2"/><path d="M9 12.5h14" stroke="#14172B" stroke-width="2.2"/></svg>
         <span>Thai Trips</span>
       </a>
       <button class="lang" type="button" id="lang-toggle" lang="th">ไทย</button>
     </nav>
-
     <div class="hero__copy wrap">
-      <h1 id="title" data-i18n="title">Where to next?</h1>
-      <p data-i18n="lead">Every train, bus, van, shuttle and boat across Thailand, with times and prices.</p>
+      <p class="hero__kicker" data-i18n="kicker">77 provinces · trains, buses, vans, boats</p>
+      <h1 id="title" data-i18n="title">Every way across Thailand.</h1>
+      <p class="hero__lead" data-i18n="lead">Real timetables and prices for the night train to Chiang Mai, the 7 a.m. van to Hua Hin and the boat to Koh Samui.</p>
     </div>
+    <a class="hero__credit" href="https://commons.wikimedia.org/wiki/File:THAI_RAILWAYS_KRUPPS_LOCO_HAULED_TRAIN_BOUND_FOR_BANGKOK_AT_THE_WAMPO_VIADUCT_RIVER_KWAI_BRIDGE_THAILAND_JAN_2013_(8509318593).jpg" rel="noopener" target="_blank">Wang Pho viaduct · photo calflier001, CC BY-SA 2.0</a>
   </header>
 
   <main>
@@ -96,7 +57,7 @@
           <label class="place__label" for="to-input" data-i18n="to">To</label>
           <div class="place__box">
             <svg class="place__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18s6-5.6 6-10A6 6 0 0 0 4 8c0 4.4 6 10 6 10Z" fill="currentColor"/><circle cx="10" cy="8" r="2.2" fill="#fff"/></svg>
-            <input id="to-input" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="to-list" spellcheck="false" data-i18n-ph="toPh" placeholder="Try Chiang Mai, Hua Hin, Koh Samui">
+            <input id="to-input" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="to-list" spellcheck="false" data-i18n-ph="toPh" placeholder="Chiang Mai, Hua Hin, Koh Samui…">
             <button type="button" class="place__clear" aria-label="Clear" data-clear="to" hidden>×</button>
           </div>
           <ul class="place__list" id="to-list" role="listbox" hidden></ul>
@@ -120,6 +81,7 @@
         <p class="foot__brand">Thai Trips</p>
         <p data-i18n="footNote">Train times from the State Railway of Thailand timetable. Named buses, vans and boats show the operator's published times and prices; prices marked "about" are worked out from the road distance. Check before you travel.</p>
         <ul class="foot__src" id="sources"></ul>
+        <p class="foot__photos" data-i18n="photos">Photos from Wikimedia Commons; each one links to its author and licence.</p>
       </div>
       <div>
         <p class="foot__head" data-i18n="family">More from us</p>
@@ -131,6 +93,6 @@
       </div>
     </div>
   </footer>
-  <script type="module" src="/js/app.js?v=3"></script>
+  <script type="module" src="/js/app.js?v=4"></script>
 </body>
 </html>
