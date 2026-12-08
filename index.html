@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thai Trips · every train, bus, van and shuttle between Thailand's provinces</title>
+  <meta name="description" content="Plan a trip between any two of Thailand's 77 provinces: train times and classes, every bus class from 2nd class to VIP 24, minivans, shared shuttles, private cars and bus + boat tickets to the islands, with prices.">
+  <meta name="theme-color" content="#10243B">
+  <link rel="canonical" href="https://thai-trips.pages.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Thai Trips">
+  <meta property="og:title" content="Thai Trips · every way across Thailand">
+  <meta property="og:description" content="Trains, buses of every class, minivans, shuttles, private cars and island boats between Thailand's 77 provinces, with times and prices.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="preload" href="/data/trips.json" as="fetch" crossorigin>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar">
+    <div class="wrap bar__inner">
+      <a class="brand" href="/" aria-label="Thai Trips home">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#10243B"/>
+          <path d="M7 21h18" stroke="#F3F6F8" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="10" cy="21" r="3" fill="#1F7A5A"/>
+          <circle cx="22" cy="21" r="3" fill="#E8772E"/>
+          <path d="M10 21c0-7 12-7 12 0" fill="none" stroke="#F3F6F8" stroke-width="2" stroke-dasharray="2 2.6"/>
+        </svg>
+        <span>Thai Trips</span>
+      </a>
+      <nav class="sites" aria-label="Our sites" data-i18n-aria="sitesLabel">
+        <a href="/" aria-current="page" data-i18n="navTrips">Trips</a>
+        <a href="https://metro-buddy.pages.dev/" data-i18n="navMetro">Bangkok metro</a>
+        <a href="https://kafe-bangkok.pages.dev/" data-i18n="navKafe">Kafé Thailand</a>
+      </nav>
+      <button class="lang" type="button" id="lang-toggle" lang="th">ภาษาไทย</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="title">
+      <div class="wrap hero__grid">
+        <div class="hero__text">
+          <h1 id="title" data-i18n="title">Every way across Thailand</h1>
+          <p class="hero__lead" data-i18n="lead">Pick two of the 77 provinces. See the trains with their times, every bus class from 2nd class to VIP 24, minivans, shared shuttles, private cars, and bus + boat tickets to the islands, with prices.</p>
+        </div>
+
+        <form class="ticket" id="trip-form" autocomplete="off">
+          <div class="ticket__ends">
+            <label class="field">
+              <span class="field__label" data-i18n="from">From</span>
+              <select id="from" required></select>
+            </label>
+            <button class="swap" type="button" id="swap" aria-label="Swap from and to" data-i18n-aria="swap">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3v14M6 17l-3-3M6 17l3-3M14 17V3M14 3l-3 3M14 3l3 3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <label class="field">
+              <span class="field__label" data-i18n="to">To</span>
+              <select id="to" required></select>
+            </label>
+          </div>
+          <div class="ticket__stub">
+            <button class="go" type="submit" data-i18n="go">Show every way</button>
+            <p class="ticket__status" id="status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+
+        <div class="popular">
+          <h2 class="popular__label" data-i18n="popular">Popular trips</h2>
+          <ul class="popular__list" id="popular"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="result" id="result" hidden aria-live="polite">
+      <div class="wrap" id="result-inner"></div>
+    </section>
+
+    <section class="notes">
+      <div class="wrap notes__grid">
+        <div class="note">
+          <h2 data-i18n="aboutTitle">Where the numbers come from</h2>
+          <p data-i18n="aboutTrains">Train times are the State Railway of Thailand timetable.</p>
+          <p data-i18n="aboutFares">Named buses, vans and boats use the operator's published times and prices. Prices marked "about" are worked out from the road distance.</p>
+          <ul class="sources" id="sources"></ul>
+        </div>
+        <div class="note">
+          <h2 data-i18n="classTitle">Bus classes, in plain words</h2>
+          <dl class="classes" id="class-guide"></dl>
+        </div>
+        <div class="note">
+          <h2 data-i18n="termTitle">Bangkok bus terminals</h2>
+          <ul class="terminals" id="terminals"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__inner">
+      <p>&copy; 2026 Dilshan Gulati</p>
+      <p><a href="https://metro-buddy.pages.dev/" data-i18n="footMetro">Metro Buddy: Bangkok BTS, MRT and ARL routes</a></p>
+      <p><a href="https://kafe-bangkok.pages.dev/" data-i18n="footKafe">Kafé Thailand: cafés for every mood</a></p>
+    </div>
+  </footer>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

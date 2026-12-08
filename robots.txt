@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://thai-trips.pages.dev/sitemap.xml

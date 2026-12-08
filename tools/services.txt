@@ -1,0 +1,54 @@
+# Named bus, minivan, shuttle and private services on popular routes.
+# Checked December 2026 against the sources listed (booking sites show their own
+# fees, so counter prices are often a little lower). Times change: always check.
+#
+# from|to|mode|operator|class|departures (HH:MM;… or text)|minutes|price ฿ (low-high)|from stop|to stop|source|both
+#   mode: bus, minivan, shuttle (shared, hotel pickup), private (whole car/van), boat (bus + boat joint ticket)
+#   both: 1 = the same service runs the other way too (times there differ, so they are not shown)
+
+bangkok|chiang-mai|bus|Nakhonchai Air|First Class (30 seats, 2+1)|10:15|600|974|Mo Chit 2|Chiang Mai Arcade|https://12go.asia/en/travel/bangkok/chiang-mai|1
+bangkok|chiang-mai|bus|Nakhonchai Air|Gold Class (32 seats)|08:30;22:35|600|743|Mo Chit 2|Chiang Mai Arcade|https://12go.asia/en/travel/bangkok/chiang-mai|1
+bangkok|chiang-mai|bus|Sombat Tour|VIP 33|19:40|630|1016|Mo Chit 2|Chiang Mai Arcade|https://12go.asia/en/travel/bangkok/chiang-mai|1
+bangkok|chiang-mai|bus|Sombat Tour|Express 44|08:00;09:00;13:00|630|650-700|Mo Chit 2|Chiang Mai Arcade|https://12go.asia/en/bus/bangkok/chiang-mai|1
+bangkok|chiang-mai|bus|Bangkok Busline|VIP 24|19:55|600|950|Mo Chit 2|Chiang Mai Arcade|https://12go.asia/en/bus/bangkok/chiang-mai|1
+bangkok|chiang-mai|bus|Bangkok Busline|Intercity|06:00;14:00;16:00;19:35|630|600|Mo Chit 2|Chiang Mai Arcade|https://12go.asia/en/bus/bangkok/chiang-mai|1
+bangkok|chiang-mai|bus|Sritawong Tour|Express|07:00;12:00;15:00|655|560-690|Mo Chit 2|Chiang Mai Arcade|https://12go.asia/en/travel/bangkok/chiang-mai|1
+bangkok|chiang-mai|bus|Cherdchai Tour|Express|20:00|610|659|Mo Chit 2|Chiang Mai Arcade|https://12go.asia/en/travel/bangkok/chiang-mai|1
+
+chiang-mai|chiang-rai|bus|GreenBus|VIP (V class, 3 seats a row)|06:00;06:45;07:30;08:15;10:30;12:15;13:00|200|258-380|Arcade Terminal 3|Chiang Rai Terminal 1|https://www.train36.com/chiang-mai-to-chiang-rai-bus.html|0
+chiang-mai|chiang-rai|bus|GreenBus|Express (X class)|07:00;07:15;08:45;09:45;10:00;11:00;11:30|210|166-271|Arcade Terminal 3|Chiang Rai Terminal 1|https://www.train36.com/chiang-mai-to-chiang-rai-bus.html|0
+chiang-mai|chiang-rai|bus|GreenBus|A class (basic)|09:15;12:30|225|129|Arcade Terminal 3|Chiang Rai Terminal 1|https://www.train36.com/chiang-mai-to-chiang-rai-bus.html|0
+chiang-rai|chiang-mai|bus|GreenBus|VIP|08:00;10:00;12:30;13:15;14:30;18:00|200|380|Chiang Rai Terminal 1|Arcade Terminal 3|https://siamtickets.com/greenbus-from-chiang-rai-to-chiang-mai|0
+chiang-rai|chiang-mai|bus|GreenBus|Express|07:30;08:30;12:00;13:30;15:00;16:00|225|271|Chiang Rai Terminal 1|Arcade Terminal 3|https://siamtickets.com/greenbus-from-chiang-rai-to-chiang-mai|0
+chiang-mai|chiang-rai|private|Private car with driver|Car, 3 people|Any time|180|3000|Your hotel|Your hotel|https://12go.asia/en/travel/chiang-mai/chiang-rai|1
+
+bangkok|chonburi|bus|Transport Co. (BKS)|1st class|About every hour|150|137|Ekkamai (Eastern terminal)|Pattaya North terminal|https://www.klook.com/activity/9820/|1
+bangkok|chonburi|bus|Roong Reuang Coach|Express, from Suvarnabhumi Airport|About every hour|120|250|Suvarnabhumi Airport, floor 1|Pattaya (Thappraya Rd)|https://www.omio.com/buses/pattaya-jx2ly|1
+bangkok|chonburi|shuttle|Bell Travel Service|VIP 24 coach + van to your hotel|Several a day|180|250-300|Bangkok hotels / Suvarnabhumi|Your Pattaya hotel|https://www.bookaway.com/suppliers/bell-travel|1
+bangkok|chonburi|minivan|Minivans (rot tu)|Minivan|Every 30-60 min|150|200|Mo Chit van terminal / Ekkamai|Pattaya|https://touristbangkok.com/getting-around-thailand/van-travel-in-thailand/|1
+
+bangkok|prachuap-khiri-khan|bus|Roong Reuang Coach|VIP 24, from Suvarnabhumi Airport|Several a day, 07:30-18:30|240|300-350|Suvarnabhumi Airport|Hua Hin (RRC station)|https://www.welcomepickups.com/bangkok/airport-to-hua-hin/|1
+bangkok|prachuap-khiri-khan|minivan|Minivans (rot tu)|Minivan|06:30;10:00;12:00;14:00|240|230|Mo Chit van terminal|Hua Hin|https://touristbangkok.com/van-travel-in-thailand|1
+bangkok|prachuap-khiri-khan|private|Private van|VIP van, up to 6 adults|Any time|180|3000|Your Bangkok hotel|Your Hua Hin hotel|https://pelago.com/en-US/activity/pw447uduy-private-transfer-from-bangkok-pattaya-to-huahin-cha-am-pranburi-area-bangkok|1
+
+chonburi|prachuap-khiri-khan|bus|Roong Reuang Coach|VIP 24|15:30|320|590|Pattaya|Hua Hin (RRC station)|https://12go.asia/en/bus/pattaya/hua-hin|0
+prachuap-khiri-khan|chonburi|bus|Roong Reuang Coach|VIP 24|09:00|300|590|Hua Hin (RRC station)|Pattaya|https://12go.asia/en/travel/Hua-Hin/Pattaya/|0
+chonburi|prachuap-khiri-khan|private|Taxi / private transfer|Car (3) to minivan|Any time|280|3000-4600|Your hotel|Your hotel|https://12go.asia/en/travel/pattaya/hua-hin|1
+
+bangkok|kanchanaburi|minivan|Minivans (rot tu)|Minivan|About every hour|200|120-240|Mo Chit van terminal / Sai Tai Mai|Kanchanaburi|https://www.rome2rio.com/s/Mo-Chit-Bus-Terminal/Kanchanaburi|1
+bangkok|kanchanaburi|private|Taxi|Car|Any time|105|950-1200|Anywhere in Bangkok|Kanchanaburi|https://www.rome2rio.com/s/Mo-Chit-Bus-Terminal/Kanchanaburi|1
+bangkok|ayutthaya|minivan|Minivans (rot tu)|Minivan|06:30;07:00;10:30;12:30;15:00;17:30|120|130|Mo Chit van terminal|Ayutthaya|https://touristbangkok.com/getting-around-thailand/van-travel-in-thailand/|1
+
+bangkok|phuket|bus|Phuket Travel / Lignite Tour|VIP 24|Evening departures|780|900-1000|Sai Tai Mai (Southern)|Phuket Bus Terminal 2|https://12go.asia/en/travel/phuket/bangkok|1
+bangkok|phuket|bus|Transport Co. (BKS)|Express (1st class)|Evening departures|800|600-700|Sai Tai Mai (Southern)|Phuket Bus Terminal 2|https://12go.asia/en/travel/phuket/bangkok|1
+bangkok|krabi|bus|Lignite Tour|VIP 24|Evening, about 17:30|660|1000|Sai Tai Mai (Southern)|Krabi Bus Terminal|https://12go.asia/en/travel/krabi/bangkok|1
+
+bangkok|khon-kaen|bus|Nakhonchai Air|Gold Class|About every 30 min from 07:15|395|450|Mo Chit 2|Khon Kaen|https://12go.asia/en/avia/Bangkok/Khon-Kaen/|1
+bangkok|khon-kaen|bus|Nakhonchai Air|First Class|Several a day|360|600-750|Mo Chit 2|Khon Kaen|https://www.rome2rio.com/s/Bangkok/Khon-Kaen|1
+bangkok|khon-kaen|bus|Cherdchai Tour|Express|08:15;09:00;09:20|420|380|Mo Chit 2|Khon Kaen|https://12go.asia/en/travel/bangkok/khon-kaen|1
+bangkok|udon-thani|bus|Nakhonchai Air|Gold / First Class|13:50;14:15 and more|470|640-820|Mo Chit 2|Udon Thani|https://www.omio.co.uk/coaches/bangkok/udon-thani-rmkxx|1
+bangkok|udon-thani|bus|Budsarakham Tour|Express|11:45;12:20|480|560|Mo Chit 2|Udon Thani Bus Terminal|https://www.omio.co.uk/coaches/bangkok/udon-thani-rmkxx|1
+
+bangkok|surat-thani|boat|Lomprayah|VIP bus + catamaran to Koh Samui|06:00;21:00|780|1080-1600|Khao San Rd (Rambuttri)|Koh Samui (Na Thon / Maenam)|https://www.busonlineticket.co.th/?p=23112|1
+bangkok|surat-thani|boat|Lomprayah|VIP bus + catamaran to Koh Phangan|06:00;21:30|720|1035-1500|Khao San Rd (Rambuttri)|Koh Phangan (Thong Sala)|https://www.busonlineticket.co.th/?p=36382|1
+bangkok|surat-thani|boat|Lomprayah|VIP bus + catamaran to Koh Tao|06:00;21:30|540|675-1550|Khao San Rd (Rambuttri)|Koh Tao (Mae Haad)|https://ferryadvice.com/th/reviews/lomprayah-bangkok-(khao-san-road)|1
