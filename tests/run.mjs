@@ -30,5 +30,7 @@ check('city provinces skip intercity buses', plan(data, 'bangkok', 'nonthaburi')
 check('every service has a source link', data.services.every((s) => /^https:\/\//.test(s.source)));
 check('far pairs go via Bangkok', plan(data, 'phuket', 'chiang-rai').options.some((o) => o.kind === 'via-bangkok'));
 
+check('Bang Saen to Cha-am goes round the gulf', plan(data, 'chonburi', 'phetchaburi', { from: { lat: 13.2667, lng: 100.9333 }, to: { lat: 12.7997, lng: 99.9669 } }).road.km > 200);
+
 console.log(`${pass} passed, ${fail} failed`);
 process.exitCode = fail ? 1 : 0;

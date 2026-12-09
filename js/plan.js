@@ -13,6 +13,18 @@
 // always says "about" for them.
 
 const R = 6371;
+// Roads can't cross the Gulf of Thailand: a trip from the east coast (Pattaya,
+// Bang Saen) to the west coast (Hua Hin, Cha-am) goes round through Bangkok.
+const GULF_TOP = { lat: 13.62, lng: 100.55 };
+const eastCoast = (p) => p.lat < 13.5 && p.lng > 100.75;
+const westCoast = (p) => p.lat < 13.5 && p.lng < 100.3;
+export function roadAround(a, b) {
+  if ((eastCoast(a) && westCoast(b)) || (westCoast(a) && eastCoast(b))) {
+    return (straightKm(a, GULF_TOP) + straightKm(GULF_TOP, b)) * ROAD_DETOUR;
+  }
+  return straightKm(a, b) * ROAD_DETOUR;
+}
+
 export function straightKm(a, b) {
   const r = (d) => (d * Math.PI) / 180;
   const h = Math.sin(r(b.lat - a.lat) / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(r(b.lng - a.lng) / 2) ** 2;
@@ -211,7 +223,7 @@ export function plan(data, fromId, toId, points = {}) {
 
   // 3. Every road option: named services, bus classes, minivan, shuttle, private.
   //    A chosen town or beach changes the distance; Bangkok means the city centre.
-  const exactKm = exact ? Math.round(straightKm(points.from || from, points.to || to) * ROAD_DETOUR) : null;
+  const exactKm = exact ? Math.round(roadAround(points.from || from, points.to || to)) : null;
   const km = exactKm ?? (bangkokEnd ? other.km : roadKm(from, to));
   const road = {
     km,
@@ -238,7 +250,7 @@ export function plan(data, fromId, toId, points = {}) {
 
 /** Two places in the same province (Pattaya to Bang Saen): road options only. */
 function localPlan(data, p, points) {
-  const km = Math.max(3, Math.round(straightKm(points.from || p, points.to || p) * ROAD_DETOUR));
+  const km = Math.max(3, Math.round(roadAround(points.from || p, points.to || p)));
   const road = {
     km, services: [], buses: km >= 40 ? busClasses(km) : [], pattern: busPattern(km), terminal: null,
     minivan: minivan(km), shuttle: shuttle(km), private: privateCar(km),
