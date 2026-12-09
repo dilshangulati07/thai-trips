@@ -5,6 +5,7 @@
 # from|to|mode|operator|class|departures (HH:MM;… or text)|minutes|price ฿ (low-high)|from stop|to stop|source|both
 #   mode: bus, minivan, shuttle (shared, hotel pickup), private (whole car/van), boat (bus + boat joint ticket)
 #   both: 1 = the same service runs the other way too (times there differ, so they are not shown)
+#   days (optional, 13th field): Daily (default) or e.g. Sat,Sun or Mon,Tue,Wed,Thu,Fri
 
 bangkok|chiang-mai|bus|Nakhonchai Air|First Class (30 seats, 2+1)|10:15|600|974|Mo Chit 2|Chiang Mai Arcade|https://12go.asia/en/travel/bangkok/chiang-mai|1
 bangkok|chiang-mai|bus|Nakhonchai Air|Gold Class (32 seats)|08:30;22:35|600|743|Mo Chit 2|Chiang Mai Arcade|https://12go.asia/en/travel/bangkok/chiang-mai|1

@@ -55,3 +55,10 @@
 257|Ordinary|Daily|Thon Buri=07:45;Nakhon Pathom=08:56;Nong Pla Duk Junction=09:21;Kanchanaburi=10:30;Wang Pho=11:44;Nam Tok=12:05
 258|Ordinary|Daily|Nam Tok=13:00;Wang Pho=13:22;Kanchanaburi=14:43;Nong Pla Duk Junction=15:51;Nakhon Pathom=16:24;Thon Buri=17:40
 284|Ordinary|Daily|Chuck Samet=13:05;Pattaya=14:21;Si Racha Junction=14:52;Chon Buri=15:21;Chachoengsao Junction=16:20;Bangkok (Hua Lamphong)=18:15
+# Weekend excursion trains (Saturday, Sunday and some public holidays). Source: rail-thailand.pages.dev/trains/909-912, 997-998, read 9 Dec 2026.
+909|Excursion|Sat,Sun|Bangkok (Hua Lamphong)=06:30;Bang Sue Junction=06:51;Bang Bamru=07:07;Sala Ya=07:25;Nakhon Pathom=08:30;Nong Pla Duk Junction=08:47;Kanchanaburi=09:38;Wang Pho=11:10;Nam Tok=11:30
+910|Excursion|Sat,Sun|Nam Tok=14:25;Wang Pho=14:46;Kanchanaburi=16:54;Nong Pla Duk Junction=17:46;Nakhon Pathom=18:04;Sala Ya=18:32;Bang Bamru=18:50;Bang Sue Junction=19:07;Bangkok (Hua Lamphong)=19:30
+911|Excursion|Sat,Sun|Bangkok (Hua Lamphong)=06:30;Bang Sue Junction=06:51;Bang Bamru=07:07;Sala Ya=07:25;Nakhon Pathom=08:30;Nong Pla Duk Junction=08:45;Ratchaburi=09:22;Phetchaburi=10:04;Cha-am=10:33;Hua Hin=10:57;Suan Son Pradipat=11:05
+912|Excursion|Sat,Sun|Suan Son Pradipat=16:30;Hua Hin=16:38;Cha-am=16:59;Phetchaburi=17:27;Ratchaburi=18:09;Nakhon Pathom=18:55;Sala Ya=19:19;Bang Bamru=19:37;Bang Sue Junction=19:54;Bangkok (Hua Lamphong)=20:15
+997|Excursion|Sat,Sun|Bangkok (Hua Lamphong)=06:45;Makkasan=06:59;Chachoengsao Junction=08:02;Chon Buri=08:37;Si Racha Junction=08:55;Pattaya=09:14;Suan Nong Nuch=09:39;Ban Plu Ta Luang=09:51;Chuck Samet=10:10
+998|Excursion|Sat,Sun|Chuck Samet=15:30;Ban Plu Ta Luang=15:50;Suan Nong Nuch=16:00;Pattaya=16:26;Si Racha Junction=16:45;Chon Buri=17:03;Chachoengsao Junction=17:37;Makkasan=18:42;Bangkok (Hua Lamphong)=18:55

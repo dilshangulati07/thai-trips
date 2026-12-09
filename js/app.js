@@ -49,16 +49,34 @@ const ALIASES = {
 };
 
 const ICON = {
-  train: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 10h14M9 21l1.5-3M15 21l-1.5-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="13.5" r="1.2" fill="currentColor"/><circle cx="15" cy="13.5" r="1.2" fill="currentColor"/></svg>',
-  bus: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 11h18M8 4v7M16 4v7" stroke="currentColor" stroke-width="2"/><circle cx="7.5" cy="19" r="1.8" fill="currentColor"/><circle cx="16.5" cy="19" r="1.8" fill="currentColor"/></svg>',
-  minivan: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16V9.5C3 7.6 4.6 6 6.5 6H15l5 5v5H3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M3 11h17M9 6v5" stroke="currentColor" stroke-width="2"/><circle cx="7" cy="17.5" r="1.8" fill="currentColor"/><circle cx="16.5" cy="17.5" r="1.8" fill="currentColor"/></svg>',
-  shuttle: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16V8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v8H4Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 11h16" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="18" r="1.8" fill="currentColor"/><circle cx="16" cy="18" r="1.8" fill="currentColor"/><path d="M12 2v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
-  private: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15v-3l2.2-4.4A2 2 0 0 1 7 6.5h10a2 2 0 0 1 1.8 1.1L21 12v3H3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4 12h16" stroke="currentColor" stroke-width="2"/><circle cx="7" cy="16.5" r="1.8" fill="currentColor"/><circle cx="17" cy="16.5" r="1.8" fill="currentColor"/></svg>',
-  boat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15h18l-2.5 4h-13L3 15Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M6 15V9h10l3 6M10 9V5h3" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+  train: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8 2.5h8A3.5 3.5 0 0 1 19.5 6v9a2.5 2.5 0 0 1-2.5 2.5H7A2.5 2.5 0 0 1 4.5 15V6A3.5 3.5 0 0 1 8 2.5Zm-1.5 4v4h11v-4h-11Zm1.8 6.2a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6Zm7.4 0a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6Z"/><path d="M8.2 19 6.8 21.5M15.8 19l1.4 2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  bus: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3.5 5h15.2c1 0 1.9.6 2.3 1.5l1.4 3.4c.4.9.6 1.9.6 2.9V16a1 1 0 0 1-1 1h-1.2a2.5 2.5 0 0 0-4.9 0H9.1a2.5 2.5 0 0 0-4.9 0h-.7A1.5 1.5 0 0 1 2 15.5v-9A1.5 1.5 0 0 1 3.5 5ZM4 7v3.5h3.2V7H4Zm4.4 0v3.5h3.2V7H8.4Zm4.4 0v3.5H16V7h-3.2Zm4.4 0v3.5h3.7l-1.1-2.8a1.1 1.1 0 0 0-1-.7h-1.6Z"/><circle cx="6.65" cy="17.4" r="1.75"/><circle cx="16.85" cy="17.4" r="1.75"/></svg>',
+  minivan: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3.5 6h11.3c.8 0 1.5.4 1.9 1l2.9 4.1 1.6.6c.5.2.8.7.8 1.2V16a1 1 0 0 1-1 1h-1.1a2.5 2.5 0 0 0-4.9 0H9.1a2.5 2.5 0 0 0-4.9 0h-.7A1.5 1.5 0 0 1 2 15.5v-8A1.5 1.5 0 0 1 3.5 6ZM4 8v3h3.5V8H4Zm4.9 0v3h3.6V8H8.9Zm5 0v3h3.6l-1.9-2.6a.9.9 0 0 0-.7-.4h-1Z"/><circle cx="6.65" cy="17.4" r="1.75"/><circle cx="16.45" cy="17.4" r="1.75"/></svg>',
+  shuttle: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3.5 8h11.3c.8 0 1.5.4 1.9 1l2.4 3.3 2.1.7c.5.2.8.7.8 1.2V16a1 1 0 0 1-1 1h-1.1a2.5 2.5 0 0 0-4.9 0H9.1a2.5 2.5 0 0 0-4.9 0h-.7A1.5 1.5 0 0 1 2 15.5v-6A1.5 1.5 0 0 1 3.5 8ZM4 10v2.4h3.5V10H4Zm4.9 0v2.4h3.6V10H8.9Zm5 0v2.4h3.2l-1.5-2a.9.9 0 0 0-.7-.4h-1Z"/><circle cx="6.65" cy="17.4" r="1.75"/><circle cx="16.45" cy="17.4" r="1.75"/><path d="M19 1a2.4 2.4 0 0 0-2.4 2.4c0 1.7 2.4 3.6 2.4 3.6s2.4-1.9 2.4-3.6A2.4 2.4 0 0 0 19 1Zm0 1.6a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6Z" fill-rule="evenodd"/></svg>',
+  private: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M6.2 8.2c.4-.8 1.2-1.2 2-1.2h6.2c.8 0 1.5.4 2 1l2 2.6 2.4.6c.7.2 1.2.8 1.2 1.6V16a1 1 0 0 1-1 1h-1a2.5 2.5 0 0 0-4.9 0H9.1a2.5 2.5 0 0 0-4.9 0H3a1 1 0 0 1-1-1v-2.6c0-.8.5-1.5 1.3-1.7l1.6-.5 1.3-3ZM8.5 9l-1 2h4.2V9H8.5Zm4.7 0v2h4l-1.3-1.6a1 1 0 0 0-.8-.4h-1.9Z"/><circle cx="6.65" cy="17.4" r="1.75"/><circle cx="16.85" cy="17.4" r="1.75"/></svg>',
+  boat: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 13h14.5c1.6 0 3.2-.6 4.4-1.7L22 10.3l-.6 2.3a6 6 0 0 1-5.8 4.4H6.2A4.2 4.2 0 0 1 2 13Z"/><path d="M6 12V9.5C6 8.7 6.7 8 7.5 8h6c.8 0 1.5.7 1.5 1.5V12h-1.6V9.6H7.6V12H6Z"/><path d="M2 20.2c1.4 0 1.4-1 2.9-1s1.5 1 2.9 1 1.4-1 2.9-1 1.5 1 2.9 1 1.4-1 2.9-1 1.5 1 2.9 1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
 };
 const COLOR = { train: 'var(--train)', bus: 'var(--bus)', minivan: 'var(--van)', shuttle: 'var(--shuttle)', private: 'var(--private)', boat: 'var(--boat)' };
 const MODES = ['train', 'bus', 'minivan', 'shuttle', 'private', 'boat'];
 const cvar = (m) => `style="--c:${COLOR[m]}"`;
+
+// "Daily", "Sat,Sun", "Mon,Tue,Wed,Thu,Fri" -> words people read at a glance
+const DAY_KEYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const DAY_NAMES = {
+  en: { Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday', Sun: 'Sunday' },
+  th: { Mon: 'จันทร์', Tue: 'อังคาร', Wed: 'พุธ', Thu: 'พฤหัสบดี', Fri: 'ศุกร์', Sat: 'เสาร์', Sun: 'อาทิตย์' },
+};
+function dayText(d, l) {
+  const list = !d || /daily/i.test(d) ? DAY_KEYS : d.split(',').map((x) => x.trim()).filter((x) => DAY_KEYS.includes(x));
+  if (list.length === 7) return l === 'th' ? 'ทุกวัน' : 'Every day';
+  if (list.join() === 'Mon,Tue,Wed,Thu,Fri') return l === 'th' ? 'จันทร์-ศุกร์เท่านั้น' : 'Monday to Friday only';
+  if (list.join() === 'Sat,Sun') return l === 'th' ? 'เสาร์-อาทิตย์เท่านั้น' : 'Saturday and Sunday only';
+  const names = list.map((x) => DAY_NAMES[l][x]);
+  return l === 'th' ? `เฉพาะวัน${names.join(' ')}` : `${names.join(', ')} only`;
+}
+const isDaily = (d) => !d || /daily/i.test(d) || d.split(',').length === 7;
+const dayChip = (d, extra = '') => `<span class="days${isDaily(d) ? '' : ' days--some'}">${CAL}${esc(t('days')(d))}${extra ? ` ${esc(extra)}` : ''}</span>`;
+const CAL = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2 7h12M5.5 1.5v3M10.5 1.5v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
 
 const STR = {
   en: {
@@ -84,7 +102,8 @@ const STR = {
     cls: { seat3: '3rd class', seat2fan: '2nd fan', seat2ac: '2nd air-con', sleep2: '2nd sleeper', sleep1: '1st sleeper', bus2: '2nd class', bus1: '1st class', vip32: 'VIP 32 / Gold', vip24: 'VIP 24 / First' },
     clsHelp: { bus2: 'Air-con, stops on the way', bus1: 'Air-con, few stops, toilet', vip32: 'Wider seats, snack and water', vip24: '3 seats a row, almost flat' },
     vehicle: { car: 'Car', suv: 'SUV', van: 'Van' }, seats: { car: 'up to 3 people', suv: 'up to 4 people', van: 'up to 8 people' },
-    types: { 'Special Exp.': 'Special Express', Express: 'Express', Rapid: 'Rapid', Ordinary: 'Ordinary' },
+    types: { 'Special Exp.': 'Special Express', Express: 'Express', Rapid: 'Rapid', Ordinary: 'Ordinary', Excursion: 'Weekend excursion' },
+    days: (d) => dayText(d, 'en'), anyDay: 'Any day, any time you book', holidays: 'and some public holidays',
     trainNo: (n) => `Train ${n}`, night: 'Night train', overnight: 'overnight', direct: 'Direct',
     baht: (n) => `฿${n.toLocaleString('en')}`, range: (a, b) => (a === b ? `฿${a.toLocaleString('en')}` : `฿${a.toLocaleString('en')}–${b.toLocaleString('en')}`),
     about: 'about', perPerson: 'per person', perCar: 'per vehicle', anyTime: 'Any time', leaves: 'Leaves when full',
@@ -129,7 +148,8 @@ const STR = {
     cls: { seat3: 'ชั้น 3', seat2fan: 'ชั้น 2 พัดลม', seat2ac: 'ชั้น 2 แอร์', sleep2: 'นอนชั้น 2', sleep1: 'นอนชั้น 1', bus2: 'ป.2', bus1: 'ป.1', vip32: 'VIP 32 / Gold', vip24: 'VIP 24 / First' },
     clsHelp: { bus2: 'รถแอร์ จอดรายทาง', bus1: 'รถแอร์ จอดน้อย มีห้องน้ำ', vip32: 'ที่นั่งกว้าง มีขนมและน้ำ', vip24: 'แถวละ 3 ที่นั่ง เอนเกือบราบ' },
     vehicle: { car: 'รถเก๋ง', suv: 'SUV', van: 'รถตู้' }, seats: { car: 'ไม่เกิน 3 คน', suv: 'ไม่เกิน 4 คน', van: 'ไม่เกิน 8 คน' },
-    types: { 'Special Exp.': 'ด่วนพิเศษ', Express: 'ด่วน', Rapid: 'เร็ว', Ordinary: 'ธรรมดา' },
+    types: { 'Special Exp.': 'ด่วนพิเศษ', Express: 'ด่วน', Rapid: 'เร็ว', Ordinary: 'ธรรมดา', Excursion: 'รถไฟนำเที่ยวสุดสัปดาห์' },
+    days: (d) => dayText(d, 'th'), anyDay: 'ทุกวัน จองเวลาไหนก็ได้', holidays: 'และวันหยุดนักขัตฤกษ์บางวัน',
     trainNo: (n) => `ขบวน ${n}`, night: 'รถไฟกลางคืน', overnight: 'ข้ามคืน', direct: 'ตรง',
     baht: (n) => `${n.toLocaleString('th')} บาท`, range: (a, b) => (a === b ? `${a.toLocaleString('th')} บาท` : `${a.toLocaleString('th')}–${b.toLocaleString('th')} บาท`),
     about: 'ประมาณ', perPerson: 'ต่อคน', perCar: 'ต่อคัน', anyTime: 'ทุกเวลา', leaves: 'ออกเมื่อคนเต็ม',
@@ -160,6 +180,7 @@ let byId = new Map();
 let mode = 'all';
 const picked = { from: null, to: null };
 const pickedLabel = { from: null, to: null };
+const BASE_TITLE = document.title;
 const pickedPoint = { from: null, to: null }; // {lat, lng} of that town, beach or island
 let PLACES = []; // [name_en, name_th, province id, lat, lng, kind] from data/places.json // "Bang Saen" when the place is inside a province
 const t = (k) => STR[lang][k];
@@ -182,7 +203,7 @@ async function init() {
   for (const end of ['from', 'to']) setupPlace(end);
   $('#trip-form').addEventListener('submit', (e) => { e.preventDefault(); go(); });
   $('#swap').addEventListener('click', () => { [picked.from, picked.to] = [picked.to, picked.from]; [pickedLabel.from, pickedLabel.to] = [pickedLabel.to, pickedLabel.from]; [pickedPoint.from, pickedPoint.to] = [pickedPoint.to, pickedPoint.from]; showPicked(); if (picked.from && picked.to) go(); });
-  $('#popular').addEventListener('click', (e) => { const b = e.target.closest('[data-pair]'); if (!b) return; [picked.from, picked.to] = b.dataset.pair.split('|'); pickedLabel.from = null; pickedLabel.to = null; pickedPoint.from = null; pickedPoint.to = null; showPicked(); go(); });
+  $('#popular').addEventListener('click', (e) => { const b = e.target.closest('[data-pair]'); if (!b) return; [picked.from, picked.to] = b.dataset.pair.split('|'); pickedLabel.from = null; pickedLabel.to = null; pickedPoint.from = null; pickedPoint.to = null; showPicked(); hideResult(); $('.go').focus(); $('.search').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }); });
   $('#lang-toggle').addEventListener('click', () => { lang = lang === 'en' ? 'th' : 'en'; store('lang', lang); applyLang(); showPicked(); if (!$('#result').hidden) render(); });
   $('#result').addEventListener('click', (e) => { const b = e.target.closest('[data-mode]'); if (!b) return; mode = b.dataset.mode; render(); });
   window.addEventListener('hashchange', readHash);
@@ -333,7 +354,7 @@ function setupPlace(end) {
     showPicked();
     close();
     if (end === 'from' && !picked.to) $('#to-input').focus();
-    else if (picked.from && picked.to) go();
+    else if (picked.from && picked.to) $('.go').focus();
   };
   const move = (d) => {
     if (!hits.length) return;
@@ -343,7 +364,7 @@ function setupPlace(end) {
     $(`#${end}-opt-${active}`)?.scrollIntoView({ block: 'nearest' });
   };
   input.addEventListener('focus', () => { input.select(); open(); });
-  input.addEventListener('input', () => { picked[end] = null; pickedLabel[end] = null; pickedPoint[end] = null; clear.hidden = !input.value; open(); });
+  input.addEventListener('input', () => { hideResult(); picked[end] = null; pickedLabel[end] = null; pickedPoint[end] = null; clear.hidden = !input.value; open(); });
   input.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowDown') { e.preventDefault(); if (list.hidden) open(); else move(1); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); move(-1); }
@@ -362,6 +383,14 @@ const REGIONS = {
   th: { central: 'ภาคกลาง', north: 'ภาคเหนือ', northeast: 'ภาคอีสาน', east: 'ภาคตะวันออก', west: 'ภาคตะวันตก', south: 'ภาคใต้' },
 };
 const regionName = (r) => REGIONS[lang][r] || r;
+
+function hideResult() {
+  const r = $('#result');
+  if (r.hidden) return;
+  r.hidden = true;
+  if (location.hash) history.replaceState(null, '', location.pathname);
+  document.title = BASE_TITLE;
+}
 
 function showPicked() {
   for (const end of ['from', 'to']) {
@@ -496,7 +525,7 @@ function trainCard(o, res) {
   const fares = o.fares.map((f) => `<div class="fare"><span>${esc(t('cls')[f.cls])}</span><b>${about(esc(t('baht')(f.amount + o.extraFare)))}</b></div>`).join('');
   return `<li class="ticket" ${cvar('train')}>
     <div class="ticket__main">
-      <div class="ticket__top"><span class="tag" ${cvar('train')}>${esc(o.overnight ? t('night') : t('types')[tr.type] || tr.type)}</span><span class="ticket__name">${esc(t('trainNo')(tr.no))}</span></div>
+      <div class="ticket__top"><span class="tag" ${cvar('train')}>${esc(o.overnight ? t('night') : t('types')[tr.type] || tr.type)}</span><span class="ticket__name">${esc(t('trainNo')(tr.no))}</span>${dayChip(tr.days, tr.type === 'Excursion' ? t('holidays') : '')}</div>
       <div class="leg">
         <div class="leg__end"><b>${fmtTime(leg.dep)}</b><span>${esc(sname(leg.from))}</span></div>
         <div class="leg__line"><span>${esc(fmtDur(o.minutes))}</span></div>
@@ -515,7 +544,7 @@ function board(list) {
     const times = s.times.length ? s.times.map((x) => `<li>${esc(x)}</li>`).join('') : `<li class="text">${esc(s.reversed ? t('reverse') : s.when || t('anyTime'))}</li>`;
     const extra = s.times.length && s.when ? `<li class="text">${esc(s.when)}</li>` : '';
     return `<div class="board__row">
-      <div class="board__op"><b>${esc(s.operator)}</b><span>${esc(s.cls)}</span></div>
+      <div class="board__op"><b>${esc(s.operator)}</b><span>${esc(s.cls)}</span>${dayChip(s.days)}</div>
       <ul class="board__times">${times}${extra}</ul>
       <div class="board__dur">${esc(fmtDur(s.minutes))}</div>
       <div class="board__price"><b>${esc(t('range')(s.low, s.high))}</b><small>${esc(s.mode === 'private' ? t('perCar') : t('perPerson'))}</small></div>
@@ -527,15 +556,17 @@ function board(list) {
 function seaCard(s) {
   let host = ''; try { host = new URL(s.source).hostname.replace(/^www\./, ''); } catch { /* bad url */ }
   const times = s.times.length ? `<ul class="board__times">${s.times.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : `<p>${esc(t('reverse'))}</p>`;
-  return `<li class="sea"><div><b>${esc(s.cls)}</b><p>${esc(s.operator)} · ${esc(s.fromStop)} → ${esc(s.toStop)} · ${esc(fmtDur(s.minutes))}</p>${times}</div>
+  return `<li class="sea"><div><b>${esc(s.cls)}</b><p>${esc(s.operator)} · ${esc(s.fromStop)} → ${esc(s.toStop)} · ${esc(fmtDur(s.minutes))}</p>${dayChip(s.days)}${times}</div>
     <div class="sea__price"><b>${esc(t('range')(s.low, s.high))}</b><small>${esc(t('perPerson'))}</small></div>
     <span class="src">${esc(t('source'))}: <a href="${esc(s.source)}" rel="noopener" target="_blank">${esc(host)}</a></span></li>`;
 }
 
 function tile(m, name, desc, minutes, priceHtml, highlight = false, per = t('perPerson')) {
+  const when = m === 'private' ? `<span class="days">${CAL}${esc(t('anyDay'))}</span>` : dayChip('Daily');
   return `<div class="tile${highlight ? ' tile--best' : ''}" ${cvar(m)}>
     <div class="tile__name">${ICON[m]}${esc(name)}</div>
     <p class="tile__desc">${esc(desc)}</p>
+    ${when}
     <div class="tile__nums"><span>${esc(fmtDur(minutes))}</span><b>${priceHtml}</b></div>
     <p class="tile__per">${esc(per)}</p>
   </div>`;

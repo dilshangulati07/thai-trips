@@ -23,7 +23,7 @@ const TH = {
   Chumphon: 'ชุมพร', 'Lang Suan': 'หลังสวน', Chaiya: 'ไชยา', 'Surat Thani': 'สุราษฎร์ธานี', 'Thung Song Junction': 'ชุมทางทุ่งสง', 'Nakhon Si Thammarat': 'นครศรีธรรมราช',
   'Huai Yot': 'ห้วยยอด', Trang: 'ตรัง', Kantang: 'กันตัง', Phatthalung: 'พัทลุง', 'Hat Yai Junction': 'ชุมทางหาดใหญ่', 'Padang Besar': 'ปาดังเบซาร์', Pattani: 'ปัตตานี',
   Yala: 'ยะลา', 'Tanyong Mat': 'ตันหยงมัส', 'Su-Ngai Kolok': 'สุไหงโก-ลก', 'Nong Pla Duk Junction': 'ชุมทางหนองปลาดุก', Kanchanaburi: 'กาญจนบุรี', 'Wang Pho': 'วังโพ', 'Nam Tok': 'น้ำตก',
-  'Chuck Samet': 'จุกเสม็ด', Pattaya: 'พัทยา', 'Si Racha Junction': 'ชุมทางศรีราชา', 'Chon Buri': 'ชลบุรี', 'Chachoengsao Junction': 'ชุมทางฉะเชิงเทรา',
+  'Chuck Samet': 'จุกเสม็ด', 'Bang Sue Junction': 'ชุมทางบางซื่อ', 'Suan Son Pradipat': 'สวนสนประดิพัทธ์', Makkasan: 'มักกะสัน', 'Suan Nong Nuch': 'สวนนงนุช', 'Ban Plu Ta Luang': 'บ้านพลูตาหลวง', Pattaya: 'พัทยา', 'Si Racha Junction': 'ชุมทางศรีราชา', 'Chon Buri': 'ชลบุรี', 'Chachoengsao Junction': 'ชุมทางฉะเชิงเทรา',
 };
 
 const provinces = lines('provinces.txt').map((l) => {
@@ -76,11 +76,11 @@ mkdirSync(join(here, '..', 'data'), { recursive: true });
 out.cafes = JSON.parse(readFileSync(join(here, 'cafes.json'), 'utf8')).cafes;
 // Named services: from|to|mode|operator|class|departures|minutes|price|from stop|to stop|source|both
 out.services = lines('services.txt').map((l) => {
-  const [from, to, mode, operator, cls, deps, minutes, price, fromStop, toStop, source, both] = l.split('|');
+  const [from, to, mode, operator, cls, deps, minutes, price, fromStop, toStop, source, both, days] = l.split('|');
   const times = /^\d\d:\d\d(;\d\d:\d\d)*/.test(deps) ? deps.split(' ')[0].split(';') : [];
   const [low, high] = price.split('-').map(Number);
   return { from, to, mode, operator, cls, times, when: times.length ? deps.replace(/^[\d:;]+\s*/, '') : deps,
-    minutes: Number(minutes), low, high: high || low, fromStop, toStop, source, both: both === '1' };
+    minutes: Number(minutes), low, high: high || low, fromStop, toStop, source, both: both === '1', days: days || 'Daily' };
 });
 const ids = new Set(provinces.map((p) => p.id));
 for (const s of out.services) if (!ids.has(s.from) || !ids.has(s.to)) throw new Error(`services.txt: unknown province in ${s.from}|${s.to}`);

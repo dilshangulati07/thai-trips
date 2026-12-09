@@ -276,3 +276,12 @@ button { font: inherit; color: inherit; }
   .section__note { margin-left: 0; }
   .idea__mode { font-size: .72rem; }
 }
+
+/* Running days */
+.days { display: inline-flex; align-items: center; gap: 5px; font-size: .78rem; color: var(--muted, #A9AEC9); white-space: nowrap; }
+.days svg { width: 13px; height: 13px; flex: none; }
+.days--some { color: #14172B; background: var(--marigold); padding: 2px 8px 2px 6px; border-radius: 999px; font-weight: 600; }
+.ticket__top .days { margin-left: auto; }
+.board__op .days, .sea .days { margin-top: 4px; }
+.tile .days { margin: 2px 0 6px; }
+.board__op .days { display: flex; width: fit-content; }

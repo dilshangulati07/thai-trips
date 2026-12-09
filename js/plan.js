@@ -68,6 +68,8 @@ const RATES = {
   Express: { day: [['seat2ac', 0.57], ['seat3', 0.36]], night: [['sleep2', 1.06], ['seat2ac', 0.57], ['seat3', 0.36]] },
   Rapid: { day: [['seat2fan', 0.52], ['seat3', 0.31]], night: [['sleep2', 1.01], ['seat2fan', 0.52], ['seat3', 0.31]] },
   Ordinary: { day: [['seat3', 0.15]], night: [['seat3', 0.15]] },
+  // Weekend excursions: about 120-170 in air-con 2nd class (rail-thailand / SRT)
+  Excursion: { day: [['seat2ac', 0.9], ['seat3', 0.42]], night: [['seat2ac', 0.9]] },
 };
 
 export function trainFares(type, railKm, overnight) {
