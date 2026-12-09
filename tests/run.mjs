@@ -23,7 +23,7 @@ check('services that run both ways show the other way', back.road.services.some(
 const sm = plan(data, 'bangkok', 'surat-thani');
 check('Bangkok-Surat Thani has 3 bus + boat tickets', sm.road.services.filter((s) => s.mode === 'boat').length === 3);
 check('Pattaya-Hua Hin has the Roong Reuang bus', plan(data, 'chonburi', 'prachuap-khiri-khan').road.services.some((s) => s.operator === 'Roong Reuang Coach'));
-check('minivans only for short trips', minivan(30) === null && minivan(400) === null && minivan(200).amount > 0);
+check('minivans for short and middle trips only', minivan(15) === null && minivan(30).amount > 0 && minivan(400) === null && minivan(200).amount > 0);
 check('private car about 3,000 for 300 km', privateCar(300).car >= 2800 && privateCar(300).car <= 3300);
 check('bus fares never under 60', busClasses(20).every((b) => b.amount >= 60));
 check('city provinces skip intercity buses', plan(data, 'bangkok', 'nonthaburi').road.buses.length === 0);

@@ -122,18 +122,19 @@ const round100 = (n) => Math.round(n / 100) * 100;
 
 export function busClasses(km) {
   const base = (km / 62 + 0.3) * 60;
-  return BUS_CLASSES.map(({ cls, rate, speed }) => ({ cls, amount: round10(Math.max(60, km * rate)), minutes: Math.round(base / speed) }));
+  // A small fixed part plus a rate per km: Ekkamai-Pattaya (147 km) is about 137-150 baht
+  return BUS_CLASSES.map(({ cls, rate, speed }) => ({ cls, amount: round10(Math.max(60, 25 + km * rate)), minutes: Math.round(base / speed) }));
 }
 
 /** How often buses run, from the distance: 'frequent' | 'daily' | 'night' */
 export const busPattern = (km) => (km < 250 ? 'frequent' : km < 500 ? 'daily' : 'night');
 
 export function minivan(km) {
-  if (km < 50 || km > 350) return null;
-  return { amount: round10(Math.max(60, km * 1.15)), minutes: Math.round((km / 70) * 60 + 30) };
+  if (km < 20 || km > 350) return null;
+  return { amount: round10(Math.max(50, 20 + km * 1.1)), minutes: Math.round((km / 70) * 60 + 30) };
 }
 export function shuttle(km) {
-  if (km < 80 || km > 600) return null;
+  if (km < 25 || km > 600) return null;
   return { amount: round10(150 + km * 1.3), minutes: Math.round((km / 65) * 60 + 45) };
 }
 export function privateCar(km) {
@@ -149,12 +150,17 @@ export function servicesFor(data, fromId, toId) {
     .map((s) => (s.from === fromId ? s : { ...s, from: fromId, to: toId, fromStop: s.toStop, toStop: s.fromStop, times: [], when: 'reverse', reversed: true }));
 }
 
-/** Main entry. Returns { from, to, options: [...] } or null for unknown provinces. */
-export function plan(data, fromId, toId) {
+/** Main entry. Returns { from, to, options: [...] } or null for unknown provinces.
+ *  points: optional { from: {lat, lng}, to: {lat, lng} } for a town or beach
+ *  inside the province; road distances, buses, vans and cars use it. */
+export function plan(data, fromId, toId, points = {}) {
   const byId = new Map(data.provinces.map((p) => [p.id, p]));
   const from = byId.get(fromId);
   const to = byId.get(toId);
-  if (!from || !to || from === to) return null;
+  if (!from || !to) return null;
+  const exact = points.from || points.to;
+  if (from === to && !exact) return null;
+  if (from === to) return localPlan(data, from, points);
 
   const straight = straightKm(from, to);
   const railKmFor = (a, b) => Math.max(20, Math.round(straightKm(a, b) * RAIL_DETOUR));
@@ -204,7 +210,9 @@ export function plan(data, fromId, toId) {
   }
 
   // 3. Every road option: named services, bus classes, minivan, shuttle, private.
-  const km = bangkokEnd ? other.km : roadKm(from, to);
+  //    A chosen town or beach changes the distance; Bangkok means the city centre.
+  const exactKm = exact ? Math.round(straightKm(points.from || from, points.to || to) * ROAD_DETOUR) : null;
+  const km = exactKm ?? (bangkokEnd ? other.km : roadKm(from, to));
   const road = {
     km,
     services: servicesFor(data, fromId, toId),
@@ -226,6 +234,16 @@ export function plan(data, fromId, toId) {
     road,
     city: from.terminal === 'city' || to.terminal === 'city',
   };
+}
+
+/** Two places in the same province (Pattaya to Bang Saen): road options only. */
+function localPlan(data, p, points) {
+  const km = Math.max(3, Math.round(straightKm(points.from || p, points.to || p) * ROAD_DETOUR));
+  const road = {
+    km, services: [], buses: km >= 40 ? busClasses(km) : [], pattern: busPattern(km), terminal: null,
+    minivan: minivan(km), shuttle: shuttle(km), private: privateCar(km),
+  };
+  return { from: p, to: p, straightKm: Math.round(km / ROAD_DETOUR), options: [], road, city: false, local: true };
 }
 
 export const fmtTime = (min) => {

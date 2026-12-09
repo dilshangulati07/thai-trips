@@ -65,7 +65,7 @@ const STR = {
     langSwitch: 'ไทย', searchLabel: 'Plan a trip', swap: 'Swap from and to',
     kicker: '77 provinces · trains, buses, vans, boats', title: 'Every way across Thailand.', lead: 'Real timetables and prices for the night train to Chiang Mai, the 7 a.m. van to Hua Hin and the boat to Koh Samui.', photos: 'Photos from Wikimedia Commons; each one links to its author and licence.', photoBy: (place, a, l) => `${place} · photo ${a}, ${l}`,
     from: 'From', to: 'To', fromPh: 'City, beach or island', toPh: 'Chiang Mai, Hua Hin, Koh Samui…', go: 'Search trips',
-    searchingMap: 'Searching all of Thailand…', inside: (a, p) => `${a} is in ${p}: times and prices are for the main town.`,
+    searchingMap: 'Searching all of Thailand…', inside: (a, p) => `${a} is in ${p}.`, insideNote: 'Road times and prices are worked out to the exact place; trains use the province\'s stations.', kind: { d: 'District', t: 'Town', s: 'Sub-district', i: 'Island', b: 'Beach' },
     popular: 'Popular right now', noMatch: 'No place found. Check the spelling, or try the nearest town.', pickBoth: 'Choose where you start and where you\'re going.', same: 'Pick two different places.',
     head: (road) => `about ${road} km by road`,
     best: { fast: 'Fastest', cheap: 'Cheapest', comfy: 'Most comfortable' },
@@ -110,7 +110,7 @@ const STR = {
     langSwitch: 'EN', searchLabel: 'วางแผนการเดินทาง', swap: 'สลับต้นทางและปลายทาง',
     kicker: '77 จังหวัด · รถไฟ รถทัวร์ รถตู้ เรือ', title: 'ทุกวิธีเดินทางทั่วไทย', lead: 'ตารางเวลาและราคาจริง ตั้งแต่รถไฟนอนไปเชียงใหม่ รถตู้เช้าไปหัวหิน ถึงเรือไปเกาะสมุย', photos: 'ภาพจาก Wikimedia Commons แต่ละภาพลิงก์ไปยังผู้ถ่ายและสัญญาอนุญาต', photoBy: (place, a, l) => `${place} · ภาพโดย ${a}, ${l}`,
     from: 'ต้นทาง', to: 'ปลายทาง', fromPh: 'เมือง ชายหาด หรือเกาะ', toPh: 'เช่น เชียงใหม่ หัวหิน เกาะสมุย', go: 'ค้นหาการเดินทาง',
-    searchingMap: 'กำลังค้นหาทั่วไทย…', inside: (a, p) => `${a} อยู่ใน${p} เวลาและราคาเป็นของตัวเมือง`,
+    searchingMap: 'กำลังค้นหาทั่วไทย…', inside: (a, p) => `${a} อยู่ใน${p}`, insideNote: 'เวลาและราคาทางถนนคำนวณถึงที่นั้นจริง รถไฟใช้สถานีของจังหวัด', kind: { d: 'อำเภอ', t: 'เทศบาล', s: 'ตำบล', i: 'เกาะ', b: 'ชายหาด' },
     popular: 'เส้นทางยอดนิยม', noMatch: 'ไม่พบสถานที่ ลองพิมพ์ชื่อเมือง ชายหาด หรือเกาะ', pickBoth: 'เลือกต้นทางและปลายทาง', same: 'เลือก 2 ที่ที่ต่างกัน',
     head: (road) => `ทางถนนประมาณ ${road} กม.`,
     best: { fast: 'เร็วที่สุด', cheap: 'ถูกที่สุด', comfy: 'สบายที่สุด' },
@@ -159,7 +159,9 @@ let data = null;
 let byId = new Map();
 let mode = 'all';
 const picked = { from: null, to: null };
-const pickedLabel = { from: null, to: null }; // "Bang Saen" when the place is inside a province
+const pickedLabel = { from: null, to: null };
+const pickedPoint = { from: null, to: null }; // {lat, lng} of that town, beach or island
+let PLACES = []; // [name_en, name_th, province id, lat, lng, kind] from data/places.json // "Bang Saen" when the place is inside a province
 const t = (k) => STR[lang][k];
 const pname = (p) => (lang === 'th' ? p.name_th : p.name_en);
 const sname = (n) => (lang === 'th' && data.stations[n]?.th) || n;
@@ -173,11 +175,14 @@ async function init() {
   lang = load('lang', null) || ((navigator.language || '').toLowerCase().startsWith('th') ? 'th' : 'en');
   try { data = await (await fetch('/data/trips.json')).json(); } catch { $('#status').textContent = 'Could not load the timetable. Please reload.'; return; }
   byId = new Map(data.provinces.map((p) => [p.id, p]));
+  fetch('/data/places.json').then((r) => r.json()).then((rows) => {
+    PLACES = rows.map((r) => ({ en: r[0], th: r[1], id: r[2], lat: r[3], lng: r[4], kind: r[5], fen: fold(r[0] || ''), fth: fold(r[1] || '') }));
+  }).catch(() => {});
   applyLang();
   for (const end of ['from', 'to']) setupPlace(end);
   $('#trip-form').addEventListener('submit', (e) => { e.preventDefault(); go(); });
-  $('#swap').addEventListener('click', () => { [picked.from, picked.to] = [picked.to, picked.from]; [pickedLabel.from, pickedLabel.to] = [pickedLabel.to, pickedLabel.from]; showPicked(); if (picked.from && picked.to) go(); });
-  $('#popular').addEventListener('click', (e) => { const b = e.target.closest('[data-pair]'); if (!b) return; [picked.from, picked.to] = b.dataset.pair.split('|'); pickedLabel.from = null; pickedLabel.to = null; showPicked(); go(); });
+  $('#swap').addEventListener('click', () => { [picked.from, picked.to] = [picked.to, picked.from]; [pickedLabel.from, pickedLabel.to] = [pickedLabel.to, pickedLabel.from]; [pickedPoint.from, pickedPoint.to] = [pickedPoint.to, pickedPoint.from]; showPicked(); if (picked.from && picked.to) go(); });
+  $('#popular').addEventListener('click', (e) => { const b = e.target.closest('[data-pair]'); if (!b) return; [picked.from, picked.to] = b.dataset.pair.split('|'); pickedLabel.from = null; pickedLabel.to = null; pickedPoint.from = null; pickedPoint.to = null; showPicked(); go(); });
   $('#lang-toggle').addEventListener('click', () => { lang = lang === 'en' ? 'th' : 'en'; store('lang', lang); applyLang(); showPicked(); if (!$('#result').hidden) render(); });
   $('#result').addEventListener('click', (e) => { const b = e.target.closest('[data-mode]'); if (!b) return; mode = b.dataset.mode; render(); });
   window.addEventListener('hashchange', readHash);
@@ -223,7 +228,29 @@ function searchPlaces(q) {
     if (best) hits.push({ p, score: best, via });
   }
   if (!f) return hits.filter(({ p }) => IDEAS.some(([a, b]) => a === p.id || b === p.id)).slice(0, 10);
-  return hits.sort((a, b) => b.score - a.score || pname(a.p).localeCompare(pname(b.p))).slice(0, 8);
+  // Every district, town, island and beach
+  const score = (fn) => (!fn ? 0 : fn === f ? 95 : fn.startsWith(f) ? 75 : fn.split(' ').some((w) => w.startsWith(f)) ? 55 : f.length > 3 && fn.includes(f) ? 35 : 0);
+  if (f.length >= 2) {
+    for (const pl of PLACES) {
+      const sc = Math.max(score(pl.fen), score(pl.fth)) + (pl.kind === 't' ? 3 : pl.kind === 'i' || pl.kind === 'b' ? 2 : 0);
+      if (sc < 35) continue;
+      const p = byId.get(pl.id);
+      const name = (lang === 'th' ? pl.th || pl.en : pl.en || pl.th);
+      if (!p || fold(name) === fold(pname(p))) continue;
+      hits.push({ p, score: sc, via: name, area: t('kind')[pl.kind], point: { lat: pl.lat, lng: pl.lng } });
+    }
+  }
+  // A shortcut name (Bang Saen, Pattaya…) takes the exact spot when the list has it
+  for (const h of hits) {
+    if (h.point || !h.via) continue;
+    const fv = fold(h.via);
+    const pl = PLACES.find((x) => x.id === h.p.id && (x.fen === fv || x.fth === fv || x.fen === `${fv} beach`));
+    if (pl) h.point = { lat: pl.lat, lng: pl.lng };
+  }
+  const seen = new Set();
+  return hits.sort((a, b) => b.score - a.score || pname(a.p).localeCompare(pname(b.p)))
+    .filter((h) => { const k = `${fold(h.via || '')}|${h.p.id}`; if (seen.has(k)) return false; seen.add(k); return true; })
+    .slice(0, 10);
 }
 
 // Any other place in Thailand: ask OpenStreetMap (Nominatim) and use the
@@ -254,7 +281,7 @@ async function searchMap(q) {
     const label = (lang === 'th' ? nd['name:th'] || nd.name : nd['name:en'] || r.name || nd.name) || r.display_name.split(',')[0];
     const area = [a.town || a.city_district || a.suburb || a.county || a.municipality].filter(Boolean)[0];
     if (out.some((h) => h.via === label && h.p.id === id)) continue;
-    out.push({ p: byId.get(id), via: label, area: area && area !== label ? area : '', map: true });
+    out.push({ p: byId.get(id), via: label, area: area && area !== label ? area : '', map: true, point: { lat: +r.lat, lng: +r.lon } });
   }
   mapCache.set(key, out);
   return out;
@@ -302,6 +329,7 @@ function setupPlace(end) {
   const choose = (h) => {
     picked[end] = h.p.id;
     pickedLabel[end] = h.via && h.via !== pname(h.p) ? h.via : null;
+    pickedPoint[end] = pickedLabel[end] && h.point ? h.point : null;
     showPicked();
     close();
     if (end === 'from' && !picked.to) $('#to-input').focus();
@@ -315,7 +343,7 @@ function setupPlace(end) {
     $(`#${end}-opt-${active}`)?.scrollIntoView({ block: 'nearest' });
   };
   input.addEventListener('focus', () => { input.select(); open(); });
-  input.addEventListener('input', () => { picked[end] = null; pickedLabel[end] = null; clear.hidden = !input.value; open(); });
+  input.addEventListener('input', () => { picked[end] = null; pickedLabel[end] = null; pickedPoint[end] = null; clear.hidden = !input.value; open(); });
   input.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowDown') { e.preventDefault(); if (list.hidden) open(); else move(1); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); move(-1); }
@@ -327,7 +355,7 @@ function setupPlace(end) {
     if (!picked[end] && input.value && hits[0]) choose(hits[0]);
   }, 180));
   list.addEventListener('mousedown', (e) => { const li = e.target.closest('[data-i]'); if (li) { e.preventDefault(); choose(hits[+li.dataset.i]); } });
-  clear.addEventListener('click', () => { picked[end] = null; pickedLabel[end] = null; input.value = ''; clear.hidden = true; input.focus(); });
+  clear.addEventListener('click', () => { picked[end] = null; pickedLabel[end] = null; pickedPoint[end] = null; input.value = ''; clear.hidden = true; input.focus(); });
 }
 const REGIONS = {
   en: { central: 'Central', north: 'North', northeast: 'Northeast (Isan)', east: 'East', west: 'West', south: 'South' },
@@ -345,9 +373,9 @@ function showPicked() {
 
 function go() {
   if (!picked.from || !picked.to) { $('#status').textContent = t('pickBoth'); return; }
-  if (picked.from === picked.to) { $('#status').textContent = t('same'); return; }
+  if (picked.from === picked.to && !pickedPoint.from && !pickedPoint.to) { $('#status').textContent = t('same'); return; }
   $('#status').textContent = '';
-  const hash = `#from=${picked.from}&to=${picked.to}${pickedLabel.from ? `&fn=${encodeURIComponent(pickedLabel.from)}` : ''}${pickedLabel.to ? `&tn=${encodeURIComponent(pickedLabel.to)}` : ''}`;
+  const hash = `#from=${picked.from}&to=${picked.to}${pickedLabel.from ? `&fn=${encodeURIComponent(pickedLabel.from)}` : ''}${pickedLabel.to ? `&tn=${encodeURIComponent(pickedLabel.to)}` : ''}${pickedPoint.from ? `&fp=${pickedPoint.from.lat.toFixed(4)},${pickedPoint.from.lng.toFixed(4)}` : ''}${pickedPoint.to ? `&tp=${pickedPoint.to.lat.toFixed(4)},${pickedPoint.to.lng.toFixed(4)}` : ''}`;
   if (location.hash !== hash) history.replaceState(null, '', hash);
   mode = 'all';
   render();
@@ -358,6 +386,8 @@ function readHash() {
   const q = new URLSearchParams(location.hash.slice(1));
   const a = q.get('from'); const b = q.get('to');
   pickedLabel.from = q.get('fn'); pickedLabel.to = q.get('tn');
+  const pt = (v) => { const [la, ln] = (v || '').split(',').map(Number); return Number.isFinite(la) && Number.isFinite(ln) ? { lat: la, lng: ln } : null; };
+  pickedPoint.from = pt(q.get('fp')); pickedPoint.to = pt(q.get('tp'));
   if (a && b && byId.has(a) && byId.has(b)) { picked.from = a; picked.to = b; showPicked(); render(); return true; }
   // Only a start (links from Metro Buddy): fill it in and ask where to
   if (a && byId.has(a)) { picked.from = a; picked.to = b && byId.has(b) ? b : null; showPicked(); return true; }
@@ -370,7 +400,7 @@ function readHash() {
 const about = (s) => `<span class="about">${esc(t('about'))}</span>${s}`;
 
 function render() {
-  const res = plan(data, picked.from, picked.to);
+  const res = plan(data, picked.from, picked.to, { from: pickedPoint.from, to: pickedPoint.to });
   const box = $('#result');
   box.hidden = false;
   if (!res) { box.innerHTML = `<p class="note">${esc(t('none'))}</p>`; return; }
@@ -440,7 +470,7 @@ function banner(res) {
   const ph = PHOTOS[res.to.id];
   const fromName = pickedLabel.from || short(res.from);
   const toName = pickedLabel.to || short(res.to);
-  const inside = [pickedLabel.from && t('inside')(pickedLabel.from, pname(res.from)), pickedLabel.to && t('inside')(pickedLabel.to, pname(res.to))].filter(Boolean).join(' ');
+  const inside = [pickedLabel.from && t('inside')(pickedLabel.from, pname(res.from)), pickedLabel.to && t('inside')(pickedLabel.to, pname(res.to)), (pickedLabel.from || pickedLabel.to) && t('insideNote')].filter(Boolean).join(' ');
   const text = `<div class="banner__text"><h2>${esc(fromName)}<span class="arrow">→</span>${esc(toName)}</h2><p>${esc(t('head')(res.road.km))}${inside ? `<br><small>${esc(inside)}</small>` : ''}</p></div>`;
   if (!ph) return `<div class="banner banner--plain">${text}</div>`;
   return `<div class="banner"><img src="${esc(ph.src)}" alt="${esc(ph.place)}"><a class="banner__credit" href="${esc(ph.page)}" rel="noopener" target="_blank">${esc(t('photoBy')(ph.place, ph.author, ph.license))}</a>${text}</div>`;
