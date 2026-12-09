@@ -433,7 +433,7 @@ function render() {
     ${mode === 'all' ? bestRow(res, trains) : ''}
     ${tabs}
     ${sections.join('') || `<p class="note">${esc(t('none'))}</p>`}`;
-  document.title = `${short(res.from)} → ${short(res.to)} · Thai Trips`;
+  document.title = `${pickedLabel.from || short(res.from)} → ${pickedLabel.to || short(res.to)} · Thai Trips`;
 }
 
 function banner(res) {
