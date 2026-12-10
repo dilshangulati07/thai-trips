@@ -220,6 +220,13 @@ button { font: inherit; color: inherit; }
 .ad--metro .ad__cta { background: #7AB800; color: #0F1B33; }
 .ad__lines { display: flex; gap: 4px; margin-top: 8px; }
 .ad__lines i { width: 26px; height: 5px; border-radius: 3px; display: block; }
+.ad--stay { background: #1D2340; color: #EEF2EC; }
+.ad--stay .ad__logo { background: #2E5E4E; }
+.ad--stay .ad__logo svg { width: 70%; height: 70%; }
+.ad--stay h3 { font-family: 'Anuphan', sans-serif; font-weight: 700; color: #EEF2EC; }
+.ad--stay p { color: rgb(238 242 236 / .8); }
+.ad--stay .ad__cta { background: #E4C27A; color: #1D2340; }
+.ad--stay .ad__badge { color: rgb(238 242 236 / .7); }
 .ad--kafe { background: #FBF7F0; color: #1F2A44; }
 .ad--kafe .ad__logo { background: #1F2A44; color: #FBF7F0; font-family: Georgia, serif; font-weight: 700; font-size: 1.6rem; }
 .ad--kafe h3 { font-family: 'Anuphan', sans-serif; font-weight: 700; }
