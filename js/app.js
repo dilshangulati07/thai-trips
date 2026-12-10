@@ -9,8 +9,8 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 const METRO = 'https://metro-buddy.pages.dev';
 const KAFE = 'https://kafe-thailand.pages.dev';
 const STAY = 'https://stay-thailand.pages.dev';
-// Hand-picked hotels on Stay Thailand, by province (from its data/hotels.json, 10 Dec 2026)
-const STAY_COUNT = {"bangkok": 57, "chiang-mai": 6, "phuket": 4, "krabi": 4, "surat-thani": 4, "chonburi": 4, "prachuap-khiri-khan": 2, "kanchanaburi": 1, "samut-songkhram": 1, "nan": 1, "phang-nga": 1, "nakhon-ratchasima": 1};
+// Hotels on Stay Thailand, by province (from its data, 10 Dec 2026)
+const STAY_COUNT = {"bangkok":693,"chiang-mai":456,"phuket":285,"krabi":264,"surat-thani":349,"chonburi":272,"prachuap-khiri-khan":139,"kanchanaburi":36,"samut-songkhram":13,"nan":17,"phang-nga":93,"nakhon-ratchasima":54,"chiang-rai":74,"chachoengsao":1,"mae-hong-son":48,"samut-prakan":18,"satun":5,"nakhon-sawan":9,"phetchaburi":39,"lampang":7,"phatthalung":4,"nong-khai":3,"trang":4,"pathum-thani":5,"songkhla":10,"phayao":3,"sukhothai":22,"trat":67,"rayong":41,"khon-kaen":15,"ayutthaya":17,"chumphon":11,"ubon-ratchathani":13,"udon-thani":19,"nong-bua-lamphu":1,"nonthaburi":15,"phitsanulok":9,"chanthaburi":15,"nakhon-si-thammarat":11,"ranong":7,"surin":4,"lopburi":2,"buriram":8,"ratchaburi":10,"loei":4,"tak":3,"mukdahan":3,"bueng-kan":1,"prachinburi":5,"nakhon-phanom":2,"kalasin":1,"sakon-nakhon":1,"narathiwat":1,"sisaket":2,"nakhon-pathom":3,"sa-kaeo":3,"saraburi":2,"nakhon-nayok":2,"chaiyaphum":1,"phetchabun":1,"phrae":1,"suphan-buri":1,"kamphaeng-phet":2};
 // Metro Buddy places for Bangkok's terminals and stations
 const METRO_PLACE = {
   mochit: 'pt:13.81240,100.54800,Mo%20Chit%202%20Bus%20Terminal',
@@ -124,7 +124,7 @@ const STR = {
     kfTitle: (n, p) => `${n} cafés in <em>${p}</em>`, kfTitleFew: (p) => `Cafés in <em>${p}</em>`,
     kfText: 'Kafé Thailand matches you with a café for your mood, from quiet work spots to garden and river views.',
     kfCta: 'Find a café', kfCtaNear: 'Cafés near you',
-    stTitle: (n, place) => `${n} hand-picked ${n === 1 ? 'hotel' : 'hotels'} in ${place}`, stText: 'River, garden or sea view, pool, budget: Stay Thailand matches a room to your trip.', stCta: 'Find a hotel', stShort: 'Hotels by view, pool, floor and budget',
+    stTitle: (n, place) => `${n.toLocaleString('en')} ${n === 1 ? 'hotel' : 'hotels'} in ${place}`, stText: 'River, garden or sea view, pool, budget: Stay Thailand matches a room to your trip.', stCta: 'Find a hotel', stShort: 'Hotels by view, pool, floor and budget',
     footNote: 'Train times from the State Railway of Thailand timetable. Named buses, vans and boats show the operator\'s published times and prices; prices marked "about" are worked out from the road distance. Check before you travel.',
     family: 'More from us', mbShort: 'Bangkok BTS, MRT and ARL routes', kfShort: 'Cafés for every mood, all over Thailand',
     ideaNote: { 'bangkok|chiang-mai': 'Night train or VIP bus', 'bangkok|chonburi': 'Buses every hour', 'bangkok|prachuap-khiri-khan': 'Van, bus or train', 'bangkok|surat-thani': 'Bus + boat to Koh Samui', 'bangkok|phuket': 'Overnight VIP bus', 'bangkok|krabi': 'Bus or train + bus', 'bangkok|kanchanaburi': 'Train over the River Kwai', 'chiang-mai|chiang-rai': 'GreenBus all day', 'bangkok|ayutthaya': '1-2 hours by train or van', 'bangkok|nakhon-ratchasima': 'Khao Yai and Korat', 'bangkok|songkhla': 'Night train to Hat Yai', 'bangkok|mae-hong-son': 'Pai via Chiang Mai' },
@@ -171,7 +171,7 @@ const STR = {
     kfTitle: (n, p) => `คาเฟ่ ${n} ร้านใน<em>${p}</em>`, kfTitleFew: (p) => `คาเฟ่ใน<em>${p}</em>`,
     kfText: 'Kafé Thailand จับคู่คาเฟ่ให้ตรงกับอารมณ์ของคุณ ตั้งแต่มุมทำงานเงียบ ๆ ถึงสวนและริมน้ำ',
     kfCta: 'หาคาเฟ่', kfCtaNear: 'คาเฟ่ใกล้คุณ',
-    stTitle: (n, place) => `โรงแรมคัดสรร ${n} แห่งใน${place}`, stText: 'วิวแม่น้ำ สวน หรือทะเล สระว่ายน้ำ และงบประมาณ Stay Thailand ช่วยหาห้องที่ใช่สำหรับทริปนี้', stCta: 'หาโรงแรม', stShort: 'โรงแรมตามวิว สระว่ายน้ำ ชั้น และงบ',
+    stTitle: (n, place) => `โรงแรม ${n.toLocaleString('th')} แห่งใน${place}`, stText: 'วิวแม่น้ำ สวน หรือทะเล สระว่ายน้ำ และงบประมาณ Stay Thailand ช่วยหาห้องที่ใช่สำหรับทริปนี้', stCta: 'หาโรงแรม', stShort: 'โรงแรมตามวิว สระว่ายน้ำ ชั้น และงบ',
     footNote: 'เวลารถไฟจากตารางเดินรถของการรถไฟแห่งประเทศไทย รถทัวร์ รถตู้ และเรือที่ระบุชื่อ แสดงเวลาและราคาตามที่บริษัทประกาศ ราคาที่ระบุ "ประมาณ" คำนวณจากระยะทาง โปรดตรวจสอบก่อนเดินทาง',
     family: 'เว็บอื่นของเรา', mbShort: 'เส้นทาง BTS MRT ARL ในกรุงเทพฯ', kfShort: 'คาเฟ่สำหรับทุกอารมณ์ ทั่วไทย',
     ideaNote: { 'bangkok|chiang-mai': 'รถไฟนอนหรือรถ VIP', 'bangkok|chonburi': 'รถทุกชั่วโมง', 'bangkok|prachuap-khiri-khan': 'รถตู้ รถทัวร์ หรือรถไฟ', 'bangkok|surat-thani': 'รถ + เรือไปเกาะสมุย', 'bangkok|phuket': 'รถ VIP ข้ามคืน', 'bangkok|krabi': 'รถทัวร์ หรือรถไฟ + รถ', 'bangkok|kanchanaburi': 'รถไฟข้ามแม่น้ำแคว', 'chiang-mai|chiang-rai': 'กรีนบัสทั้งวัน', 'bangkok|ayutthaya': 'รถไฟหรือรถตู้ 1-2 ชั่วโมง', 'bangkok|nakhon-ratchasima': 'เขาใหญ่และโคราช', 'bangkok|songkhla': 'รถไฟนอนไปหาดใหญ่', 'bangkok|mae-hong-son': 'ไปปายผ่านเชียงใหม่' },
