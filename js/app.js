@@ -10,7 +10,7 @@ const METRO = 'https://metro-buddy.pages.dev';
 const KAFE = 'https://kafe-thailand.pages.dev';
 const STAY = 'https://stay-thailand.pages.dev';
 // Hotels on Stay Thailand, by province (from its data, 10 Dec 2026)
-const STAY_COUNT = {"bangkok":693,"chiang-mai":456,"phuket":285,"krabi":264,"surat-thani":349,"chonburi":272,"prachuap-khiri-khan":139,"kanchanaburi":36,"samut-songkhram":13,"nan":17,"phang-nga":93,"nakhon-ratchasima":54,"chiang-rai":74,"chachoengsao":1,"mae-hong-son":48,"samut-prakan":18,"satun":5,"nakhon-sawan":9,"phetchaburi":39,"lampang":7,"phatthalung":4,"nong-khai":3,"trang":4,"pathum-thani":5,"songkhla":10,"phayao":3,"sukhothai":22,"trat":67,"rayong":41,"khon-kaen":15,"ayutthaya":17,"chumphon":11,"ubon-ratchathani":13,"udon-thani":19,"nong-bua-lamphu":1,"nonthaburi":15,"phitsanulok":9,"chanthaburi":15,"nakhon-si-thammarat":11,"ranong":7,"surin":4,"lopburi":2,"buriram":8,"ratchaburi":10,"loei":4,"tak":3,"mukdahan":3,"bueng-kan":1,"prachinburi":5,"nakhon-phanom":2,"kalasin":1,"sakon-nakhon":1,"narathiwat":1,"sisaket":2,"nakhon-pathom":3,"sa-kaeo":3,"saraburi":2,"nakhon-nayok":2,"chaiyaphum":1,"phetchabun":1,"phrae":1,"suphan-buri":1,"kamphaeng-phet":2};
+const STAY_COUNT = {"bangkok":57,"chiang-mai":6,"phuket":4,"krabi":4,"surat-thani":4,"chonburi":4,"prachuap-khiri-khan":2,"kanchanaburi":1,"samut-songkhram":1,"nan":1,"phang-nga":1,"nakhon-ratchasima":1};
 // Metro Buddy places for Bangkok's terminals and stations
 const METRO_PLACE = {
   mochit: 'pt:13.81240,100.54800,Mo%20Chit%202%20Bus%20Terminal',
