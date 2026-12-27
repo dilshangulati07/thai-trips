@@ -9,8 +9,8 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 const METRO = 'https://metro-buddy.pages.dev';
 const KAFE = 'https://kafe-thailand.pages.dev';
 const STAY = 'https://stay-thailand.pages.dev';
-// Hotels on Stay Thailand, by province (from its data, 10 Dec 2026)
-const STAY_COUNT = {"bangkok":57,"chiang-mai":6,"phuket":4,"krabi":4,"surat-thani":4,"chonburi":4,"prachuap-khiri-khan":2,"kanchanaburi":1,"samut-songkhram":1,"nan":1,"phang-nga":1,"nakhon-ratchasima":1};
+// Hotels on Stay Thailand, by province (the ones it shows, with a checked Agoda page, 27 Dec 2026)
+const STAY_COUNT = {"bangkok":52,"chiang-mai":4,"krabi":4,"phuket":3,"surat-thani":3,"chonburi":2,"prachuap-khiri-khan":2,"kanchanaburi":1,"nan":1,"phang-nga":1,"nakhon-ratchasima":1};
 // Metro Buddy places for Bangkok's terminals and stations
 const METRO_PLACE = {
   mochit: 'pt:13.81240,100.54800,Mo%20Chit%202%20Bus%20Terminal',
